@@ -15,9 +15,8 @@ public class LibraryTest {
         int size = catalogue.getCatalogueSize();
 
         assertEquals(20, size);
-
-
     }
+
     @Test
     @DisplayName("Check library catalogue for valid book - Great Gatsby.")
     void RESP_01_test_02(){
@@ -28,5 +27,35 @@ public class LibraryTest {
         Book book = catalogue.getBook(0);
         String title = book.getTitle();
         assertEquals("Great Gatsby",title);
+    }
+
+    @Test
+    @DisplayName("Check borrower accounts size is 3")
+    void RESP_02_test_01(){
+        InitializeAccounts accounts = new InitializeAccounts();
+
+        int size = accounts.getAccountSize();
+
+        assertEquals(3, size);
+    }
+
+    @Test
+    @DisplayName("Check borrower accounts for valid username - ashahlee")
+    void RESP_02_test_02() {
+        InitializeAccounts accounts = new InitializeAccounts();
+        Borrower borrower = accounts.getBorrower(0);
+
+        String un = borrower.getUsername();
+        assertEquals("ashahlee", un);
+    }
+
+    @Test
+    @DisplayName("Check borrower accounts for valid password - password123")
+    void RESP_02_test_03() {
+        InitializeAccounts accounts = new InitializeAccounts();
+        Borrower borrower = accounts.getBorrower(0);
+
+        String pw = borrower.getPassword();
+        assertEquals("password123", pw);
     }
 }
