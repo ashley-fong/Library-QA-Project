@@ -3,16 +3,19 @@ package org.example;
 import java.util.ArrayList;
 
 public class InitializeAccounts {
+    ArrayList<Borrower> accounts = new ArrayList<>();
 
-    public ArrayList<Borrower> initializeAccounts(){
-        return null;
+    public InitializeAccounts(){
+        accounts.add(new Borrower("ashahlee", "password123"));
+        accounts.add(new Borrower("lukescott3", "ravenshoops"));
+        accounts.add(new Borrower("rgilmore", "starshallow"));
     }
 
     public Borrower getBorrower(int index){
-        return new Borrower();
+        return accounts.get(index);
     }
 
     public int getAccountSize(){
-        return 0;
+        return accounts.size();
     }
 }

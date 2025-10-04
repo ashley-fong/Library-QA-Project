@@ -1,21 +1,25 @@
 package org.example;
 
-import java.util.ArrayList;
-
 public class Borrower {
     String username;
     String password;
     int borrowCount;
 
+    Borrower(String username, String password){
+        this.username = username;
+        this.password = password;
+        this.borrowCount = 0;
+    }
+
     public String getUsername(){
-        return null;
+        return username;
     }
 
     public String getPassword(){
-        return null;
+        return password;
     }
 
     public int getBorrowCount() {
-        return 0;
+        return borrowCount;
     }
 }
