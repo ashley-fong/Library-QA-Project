@@ -31,10 +31,11 @@ public class InitializeAccounts {
     }
 
     public Borrower getCurrentBorrower(){
-        return null;
+        return currentBorrower;
     }
 
     public void logout(){
+        currentBorrower = null;
     }
 
 }
