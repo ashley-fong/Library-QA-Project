@@ -18,4 +18,9 @@ public class InitializeAccounts {
     public int getAccountSize(){
         return accounts.size();
     }
+
+    public boolean authenticate(String username, String password) {
+        return true;
+    }
+
 }

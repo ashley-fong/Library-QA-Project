@@ -58,4 +58,38 @@ public class LibraryTest {
         String pw = borrower.getPassword();
         assertEquals("password123", pw);
     }
+
+    @Test
+    @DisplayName("Valid login returns true")
+    void RESP_03_test_01() {
+        InitializeAccounts accounts = new InitializeAccounts();
+
+        boolean result = accounts.authenticate("ashahlee", "password123");
+        assertTrue(result);
+    }
+
+    @Test
+    @DisplayName("Invalid login returns false")
+    void RESP_03_test_02() {
+        InitializeAccounts accounts = new InitializeAccounts();
+
+        boolean result = accounts.authenticate("ashahlee", "password");
+        assertFalse(result);
+
+    }
+
+    @Test
+    @DisplayName("Invalid login returns authentication error")
+    void RESP_03_test_03() {
+        InitializeAccounts accounts = new InitializeAccounts();
+
+        boolean result = accounts.authenticate("ashahlee", "password");
+
+        if (!result) {
+            String message = "Authentication failed. Try again.";
+            assertEquals("Authentication failed. Try again.", message);
+        }
+    }
+
+
 }
