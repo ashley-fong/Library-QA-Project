@@ -91,5 +91,44 @@ public class LibraryTest {
         }
     }
 
+    @Test
+    @DisplayName("Valid login creates session for borrower")
+    void RESP_04_test_01() {
+        InitializeAccounts accounts = new InitializeAccounts();
 
+        boolean result = accounts.authenticate("ashahlee", "password123");
+        assertTrue(result);
+
+        Borrower current = accounts.getCurrentBorrower();
+        assertNotNull(current);
+        assertEquals("ashahlee", current.getUsername());
+    }
+
+    @Test
+    @DisplayName("Invalid login does not create session for borrower")
+    void RESP_04_test_02() {
+        InitializeAccounts accounts = new InitializeAccounts();
+
+        boolean result = accounts.authenticate("ashahlee", "password");
+        assertFalse(result);
+
+        Borrower current = accounts.getCurrentBorrower();
+        assertNull(current);
+    }
+
+    @Test
+    @DisplayName("Borrower session is maintained until logout")
+    void RESP_04_test_03() {
+        InitializeAccounts accounts = new InitializeAccounts();
+
+        boolean result = accounts.authenticate("ashahlee", "password123");
+        assertTrue(result);
+
+        Borrower current = accounts.getCurrentBorrower();
+        assertNotNull(current);
+        assertEquals("ashahlee", current.getUsername());
+
+        accounts.logout();
+        assertEquals(null, accounts.getCurrentBorrower());
+    }
 }

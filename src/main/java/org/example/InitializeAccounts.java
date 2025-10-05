@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class InitializeAccounts {
     ArrayList<Borrower> accounts = new ArrayList<>();
+    Borrower currentBorrower;
 
     public InitializeAccounts(){
         accounts.add(new Borrower("ashahlee", "password123"));
@@ -22,10 +23,18 @@ public class InitializeAccounts {
     public boolean authenticate(String username, String password) {
         for (Borrower borrower : accounts) {
             if (borrower.getUsername().equals(username) && borrower.getPassword().equals(password)) {
+                currentBorrower = borrower;
                 return true;
             }
         }
         return false;
+    }
+
+    public Borrower getCurrentBorrower(){
+        return null;
+    }
+
+    public void logout(){
     }
 
 }
