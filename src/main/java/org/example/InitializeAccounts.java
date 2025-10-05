@@ -8,7 +8,7 @@ public class InitializeAccounts {
     public InitializeAccounts(){
         accounts.add(new Borrower("ashahlee", "password123"));
         accounts.add(new Borrower("lukescott3", "ravenshoops"));
-        accounts.add(new Borrower("rgilmore", "starshallow"));
+        accounts.add(new Borrower("rgilmore", "starshollow"));
     }
 
     public Borrower getBorrower(int index){
@@ -20,7 +20,12 @@ public class InitializeAccounts {
     }
 
     public boolean authenticate(String username, String password) {
-        return true;
+        for (Borrower borrower : accounts) {
+            if (borrower.getUsername().equals(username) && borrower.getPassword().equals(password)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }
