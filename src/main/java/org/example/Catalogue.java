@@ -22,8 +22,18 @@ public class Catalogue {
     }
 
     public ArrayList<Book> getAvailableBooks(Borrower borrower) {
-        return new ArrayList<>();
+        ArrayList<Book> available = new ArrayList<>();
 
+        for(Book b : borrower.getBookHolds()){
+            if(b.getAvailable()){
+                available.add(b);
+            }
+        }
+
+        if(available.isEmpty()){
+            return null;
+        }
+        return available;
     }
 
 }

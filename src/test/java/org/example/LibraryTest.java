@@ -172,9 +172,7 @@ public class LibraryTest {
         borrower.addBookHold(book);
 
         ArrayList<Book> availableBooks = catalogue.getAvailableBooks(borrower);
-        boolean available = availableBooks.get(0).getAvailable();
-
-        assertNull(available);
+        assertNull(availableBooks);
 
     }
 
