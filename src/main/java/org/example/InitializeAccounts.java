@@ -39,7 +39,14 @@ public class InitializeAccounts {
     }
 
     public ArrayList<String> getAvailableOperations() {
-        return new ArrayList<>();
+        ArrayList<String> operations = new ArrayList<>();
+        if (currentBorrower != null) {
+            operations.add("Borrow books");
+            operations.add("Return books");
+            operations.add("Hold books");
+            operations.add("Logout");
+        }
+        return operations;
     }
 
 
