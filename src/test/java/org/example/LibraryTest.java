@@ -174,7 +174,33 @@ public class LibraryTest {
         ArrayList<Book> availableBooks = catalogue.getAvailableBooks(borrower);
         boolean available = availableBooks.get(0).getAvailable();
 
-        assertFalse(available);
+        assertNull(available);
+
+    }
+
+    @Test
+    @DisplayName("Check that only available books will be shown (when one is available and one isnt")
+    void RESP_05_test_03() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        book1.setAvailable(false);
+        Book book2 = catalogue.getBook(1);
+        book2.setAvailable(true);
+
+        borrower.addBookHold(book1);
+        borrower.addBookHold(book2);
+
+        ArrayList<Book> availableBooks = catalogue.getAvailableBooks(borrower);
+
+        assertEquals(1, availableBooks.size());
+        assertEquals("Hunger Games", availableBooks.get(0).getTitle());
+
 
     }
 }
