@@ -5,14 +5,12 @@ import java.util.ArrayList;
 public class Borrower {
     String username;
     String password;
-    int borrowCount;
     ArrayList<Book> bookHolds;
     ArrayList<Book> booksBorrowed;
 
     Borrower(String username, String password){
         this.username = username;
         this.password = password;
-        this.borrowCount = 0;
         bookHolds = new ArrayList<>();
         booksBorrowed = new ArrayList<>();
     }
@@ -26,7 +24,7 @@ public class Borrower {
     }
 
     public int getBorrowCount() {
-        return borrowCount;
+        return booksBorrowed.size();
     }
 
     public void addBooksBorrowed(Book book){
