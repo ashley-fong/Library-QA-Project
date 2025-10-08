@@ -3,6 +3,8 @@ package org.example;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LibraryTest {
@@ -130,5 +132,49 @@ public class LibraryTest {
 
         accounts.logout();
         assertEquals(null, accounts.getCurrentBorrower());
+    }
+
+    @Test
+    @DisplayName("Check that held book is returned and now available")
+    void RESP_05_test_01() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        Book book = catalogue.getBook(0);
+        book.setAvailable(true);
+
+        borrower.addBookHold(book);
+
+        ArrayList<Book> availableBooks = catalogue.getAvailableBooks(borrower);
+        boolean available = availableBooks.get(0).getAvailable();
+
+        assertTrue(available);
+
+    }
+
+    @Test
+    @DisplayName("Check that held book is not available yet")
+    void RESP_05_test_02() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        Book book = catalogue.getBook(1);
+        book.setAvailable(false);
+
+        borrower.addBookHold(book);
+
+        ArrayList<Book> availableBooks = catalogue.getAvailableBooks(borrower);
+        boolean available = availableBooks.get(0).getAvailable();
+
+        assertFalse(available);
+
     }
 }

@@ -21,4 +21,9 @@ public class Catalogue {
         return catalogue.get(index);
     }
 
+    public ArrayList<Book> getAvailableBooks(Borrower borrower) {
+        return new ArrayList<>();
+
+    }
+
 }
