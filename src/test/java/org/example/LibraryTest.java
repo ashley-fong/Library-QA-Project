@@ -244,4 +244,20 @@ public class LibraryTest {
         assertTrue(heldBooks.isEmpty());
 
     }
+
+    @Test
+    @DisplayName("Display operations to user")
+    void RESP_07_test_01() {
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        ArrayList<String> operations = accounts.getAvailableOperations();
+
+        assertEquals("Borrow books", operations.get(0));
+        assertEquals("Return books", operations.get(1));
+        assertEquals("Hold books", operations.get(2));
+        assertEquals("Logout", operations.get(3));
+
+    }
 }

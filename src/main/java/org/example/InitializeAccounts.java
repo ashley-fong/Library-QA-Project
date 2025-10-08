@@ -38,4 +38,9 @@ public class InitializeAccounts {
         currentBorrower = null;
     }
 
+    public ArrayList<String> getAvailableOperations() {
+        return new ArrayList<>();
+    }
+
+
 }
