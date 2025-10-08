@@ -199,6 +199,50 @@ public class LibraryTest {
         assertEquals(1, availableBooks.size());
         assertEquals("Hunger Games", availableBooks.get(0).getTitle());
 
+    }
+
+    @Test
+    @DisplayName("Display correct book details for held books")
+    void RESP_06_test_01() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        book1.setAvailable(false);
+        Book book2 = catalogue.getBook(1);
+        book2.setAvailable(true);
+
+        borrower.addBookHold(book1);
+        borrower.addBookHold(book2);
+
+        ArrayList<Book> heldBooks = borrower.getBookHolds();
+
+        assertEquals(2, heldBooks.size());
+        assertEquals("Great Gatsby", heldBooks.get(0).getTitle());
+        assertEquals(false, heldBooks.get(0).getAvailable());
+        assertEquals("Hunger Games", heldBooks.get(1).getTitle());
+        assertEquals(true, heldBooks.get(1).getAvailable());
+
+    }
+
+    @Test
+    @DisplayName("Display book details when there are no held books")
+    void RESP_06_test_02() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        ArrayList<Book> heldBooks = borrower.getBookHolds();
+
+        assertNull(heldBooks);
+        assertEquals(0, heldBooks.size());
 
     }
 }
