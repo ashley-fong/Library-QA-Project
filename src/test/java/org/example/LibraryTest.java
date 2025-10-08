@@ -233,7 +233,6 @@ public class LibraryTest {
     @DisplayName("Display book details when there are no held books")
     void RESP_06_test_02() {
         InitializeLibrary library = new InitializeLibrary();
-        Catalogue catalogue = library.initializeLibrary();
 
         InitializeAccounts accounts = new InitializeAccounts();
         accounts.authenticate("ashahlee", "password123");
@@ -241,8 +240,8 @@ public class LibraryTest {
 
         ArrayList<Book> heldBooks = borrower.getBookHolds();
 
-        assertNull(heldBooks);
         assertEquals(0, heldBooks.size());
+        assertTrue(heldBooks.isEmpty());
 
     }
 }
