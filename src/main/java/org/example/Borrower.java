@@ -7,12 +7,14 @@ public class Borrower {
     String password;
     int borrowCount;
     ArrayList<Book> bookHolds;
+    ArrayList<Book> booksBorrowed;
 
     Borrower(String username, String password){
         this.username = username;
         this.password = password;
         this.borrowCount = 0;
         bookHolds = new ArrayList<>();
+        booksBorrowed = new ArrayList<>();
     }
 
     public String getUsername(){
@@ -25,6 +27,10 @@ public class Borrower {
 
     public int getBorrowCount() {
         return borrowCount;
+    }
+
+    public void addBooksBorrowed(Book book){
+        booksBorrowed.add(book);
     }
 
     public void addBookHold(Book book){

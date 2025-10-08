@@ -260,4 +260,42 @@ public class LibraryTest {
         assertEquals("Logout", operations.get(3));
 
     }
+
+    @Test
+    @DisplayName("Display current book count to user (2)")
+    void RESP_08_test_01() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        book1.setAvailable(false);
+        Book book2 = catalogue.getBook(1);
+        book2.setAvailable(false);
+
+        borrower.addBooksBorrowed(book1);
+        borrower.addBooksBorrowed(book2);
+
+        int bookCount = borrower.getBorrowCount();
+        assertEquals(2, bookCount);
+
+    }
+
+    @Test
+    @DisplayName("Display current book count to user (0)")
+    void RESP_08_test_02() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        int bookCount = borrower.getBorrowCount();
+        assertEquals(0, bookCount);
+
+    }
 }

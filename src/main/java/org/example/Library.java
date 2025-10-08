@@ -20,7 +20,6 @@ public class Library {
                 System.out.println(operations.get(i));
             }
 
-
         } else {
             System.out.println("Authentication failed.");
         }
