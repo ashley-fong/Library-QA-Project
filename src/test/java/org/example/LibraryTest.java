@@ -3,6 +3,7 @@ package org.example;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -297,5 +298,83 @@ public class LibraryTest {
         int bookCount = borrower.getBorrowCount();
         assertEquals(0, bookCount);
 
+    }
+
+    @Test
+    @DisplayName("Display library collection to user (all available)")
+    void RESP_09_test_01() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+//        catalogue.displayCatalogue(borrower);
+        boolean allAvailable = true;
+        for (int i = 0; i == catalogue.getCatalogueSize(); i++) {
+            if (!catalogue.getBook(i).getAvailable()) {
+                allAvailable = false;
+            }
+        }
+        assertTrue(allAvailable);
+    }
+
+    @Test
+    @DisplayName("Display library collection to user (those not available have due date)")
+    void RESP_09_test_02() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        book1.setAvailable(false);
+        book1.setDueDate(LocalDate.now());
+        Book book2 = catalogue.getBook(2);
+        book2.setAvailable(false);
+        book2.setDueDate(LocalDate.now());
+
+        catalogue.displayCatalogue(borrower);
+        for (int i = 0; i == catalogue.getCatalogueSize(); i++) {
+            if (!catalogue.getBook(i).getAvailable()) {
+                assertNotNull(catalogue.getBook(i).getDueDate());
+            } else {
+                assertNull(catalogue.getBook(i).getDueDate());
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("Display library collection to user (mix of available, checked out, and on hold)")
+    void RESP_09_test_03() {
+        InitializeLibrary library = new InitializeLibrary();
+        Catalogue catalogue = library.initializeLibrary();
+
+        InitializeAccounts accounts = new InitializeAccounts();
+        accounts.authenticate("ashahlee", "password123");
+        Borrower borrower = accounts.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        book1.setAvailable(false);
+        book1.setDueDate(LocalDate.now());
+        Book book2 = catalogue.getBook(2);
+        book2.setAvailable(false);
+        book2.setDueDate(LocalDate.now());
+
+        Book book3 = catalogue.getBook(3);
+        book3.setAvailable(false);
+        book3.setDueDate(LocalDate.now());
+        borrower.addBookHold(book3);
+
+        for (int i = 0; i == catalogue.getCatalogueSize(); i++) {
+            if (!catalogue.getBook(i).getAvailable()) {
+                assertNotNull(catalogue.getBook(i).getDueDate());
+            } else {
+                assertNull(catalogue.getBook(i).getDueDate());
+            }
+        }
     }
 }

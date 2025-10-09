@@ -36,4 +36,9 @@ public class Catalogue {
         return available;
     }
 
+    public void displayCatalogue(Borrower borrower) {
+        System.out.println("Library Catalogue:");
+
+    }
+
 }
