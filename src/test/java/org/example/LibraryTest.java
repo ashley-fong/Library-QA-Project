@@ -146,14 +146,14 @@ public class LibraryTest {
         Borrower borrower = accounts.getCurrentBorrower();
 
         Book book = catalogue.getBook(0);
-        book.setAvailable(true);
+        book.setStatus(Book.Status.AVAILABLE);
 
         borrower.addBookHold(book);
 
         ArrayList<Book> availableBooks = catalogue.getAvailableBooks(borrower);
-        boolean available = availableBooks.get(0).getAvailable();
+        Book.Status available = availableBooks.get(0).getStatus();
 
-        assertTrue(available);
+        assertEquals(Book.Status.AVAILABLE, available);
 
     }
 
@@ -168,7 +168,7 @@ public class LibraryTest {
         Borrower borrower = accounts.getCurrentBorrower();
 
         Book book = catalogue.getBook(1);
-        book.setAvailable(false);
+        book.setStatus(Book.Status.ON_HOLD);
 
         borrower.addBookHold(book);
 
@@ -188,9 +188,9 @@ public class LibraryTest {
         Borrower borrower = accounts.getCurrentBorrower();
 
         Book book1 = catalogue.getBook(0);
-        book1.setAvailable(false);
+        book1.setStatus(Book.Status.CHECKED_OUT);
         Book book2 = catalogue.getBook(1);
-        book2.setAvailable(true);
+        book2.setStatus(Book.Status.AVAILABLE);
 
         borrower.addBookHold(book1);
         borrower.addBookHold(book2);
@@ -213,9 +213,9 @@ public class LibraryTest {
         Borrower borrower = accounts.getCurrentBorrower();
 
         Book book1 = catalogue.getBook(0);
-        book1.setAvailable(false);
+        book1.setStatus(Book.Status.CHECKED_OUT);
         Book book2 = catalogue.getBook(1);
-        book2.setAvailable(true);
+        book2.setStatus(Book.Status.AVAILABLE);
 
         borrower.addBookHold(book1);
         borrower.addBookHold(book2);
@@ -224,9 +224,9 @@ public class LibraryTest {
 
         assertEquals(2, heldBooks.size());
         assertEquals("Great Gatsby", heldBooks.get(0).getTitle());
-        assertEquals(false, heldBooks.get(0).getAvailable());
+        assertEquals(Book.Status.CHECKED_OUT, heldBooks.get(0).getStatus());
         assertEquals("Hunger Games", heldBooks.get(1).getTitle());
-        assertEquals(true, heldBooks.get(1).getAvailable());
+        assertEquals(Book.Status.AVAILABLE, heldBooks.get(1).getStatus());
 
     }
 
@@ -273,9 +273,9 @@ public class LibraryTest {
         Borrower borrower = accounts.getCurrentBorrower();
 
         Book book1 = catalogue.getBook(0);
-        book1.setAvailable(false);
+        book1.setStatus(Book.Status.CHECKED_OUT);
         Book book2 = catalogue.getBook(1);
-        book2.setAvailable(false);
+        book2.setStatus(Book.Status.AVAILABLE);
 
         borrower.addBooksBorrowed(book1);
         borrower.addBooksBorrowed(book2);
@@ -313,7 +313,7 @@ public class LibraryTest {
 //        catalogue.displayCatalogue(borrower);
         boolean allAvailable = true;
         for (int i = 0; i == catalogue.getCatalogueSize(); i++) {
-            if (!catalogue.getBook(i).getAvailable()) {
+            if (catalogue.getBook(i).getStatus() == Book.Status.CHECKED_OUT) {
                 allAvailable = false;
             }
         }
@@ -331,15 +331,15 @@ public class LibraryTest {
         Borrower borrower = accounts.getCurrentBorrower();
 
         Book book1 = catalogue.getBook(0);
-        book1.setAvailable(false);
+        book1.setStatus(Book.Status.CHECKED_OUT);
         book1.setDueDate(LocalDate.now());
         Book book2 = catalogue.getBook(2);
-        book2.setAvailable(false);
+        book2.setStatus(Book.Status.CHECKED_OUT);
         book2.setDueDate(LocalDate.now());
 
-        catalogue.displayCatalogue(borrower);
+//        catalogue.displayCatalogue(borrower);
         for (int i = 0; i == catalogue.getCatalogueSize(); i++) {
-            if (!catalogue.getBook(i).getAvailable()) {
+            if (catalogue.getBook(i).getStatus() == Book.Status.CHECKED_OUT) {
                 assertNotNull(catalogue.getBook(i).getDueDate());
             } else {
                 assertNull(catalogue.getBook(i).getDueDate());
@@ -358,19 +358,21 @@ public class LibraryTest {
         Borrower borrower = accounts.getCurrentBorrower();
 
         Book book1 = catalogue.getBook(0);
-        book1.setAvailable(false);
+        book1.setStatus(Book.Status.CHECKED_OUT);
         book1.setDueDate(LocalDate.now());
         Book book2 = catalogue.getBook(2);
-        book2.setAvailable(false);
+        book2.setStatus(Book.Status.CHECKED_OUT);
         book2.setDueDate(LocalDate.now());
 
         Book book3 = catalogue.getBook(3);
-        book3.setAvailable(false);
-        book3.setDueDate(LocalDate.now());
         borrower.addBookHold(book3);
+        book3.setStatus(Book.Status.ON_HOLD);
+        book3.setDueDate(LocalDate.now());
+
+        catalogue.displayCatalogue(borrower);
 
         for (int i = 0; i == catalogue.getCatalogueSize(); i++) {
-            if (!catalogue.getBook(i).getAvailable()) {
+            if (catalogue.getBook(i).getStatus() == Book.Status.CHECKED_OUT || catalogue.getBook(i).getStatus() == Book.Status.ON_HOLD) {
                 assertNotNull(catalogue.getBook(i).getDueDate());
             } else {
                 assertNull(catalogue.getBook(i).getDueDate());

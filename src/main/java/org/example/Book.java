@@ -3,15 +3,21 @@ package org.example;
 import java.time.LocalDate;
 
 public class Book {
+    public enum Status {
+        AVAILABLE,
+        CHECKED_OUT,
+        ON_HOLD
+    }
+
     String title;
     String author;
-    boolean available;
+    Status status;
     LocalDate dueDate;
 
     Book(String title, String author){
         this.title = title;
         this.author = author;
-        this.available = true;
+        this.status = Status.AVAILABLE;
     }
 
     public String getTitle(){
@@ -22,12 +28,12 @@ public class Book {
         return author;
     }
 
-    public boolean getAvailable() {
-        return available;
+    public Status getStatus() {
+        return status;
     }
 
-    public void setAvailable(boolean avail){
-        this.available = avail;
+    public void setStatus(Status status){
+        this.status = status;
     }
 
     public LocalDate getDueDate(){

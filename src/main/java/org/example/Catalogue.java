@@ -25,7 +25,7 @@ public class Catalogue {
         ArrayList<Book> available = new ArrayList<>();
 
         for(Book b : borrower.getBookHolds()){
-            if(b.getAvailable()){
+            if(b.getStatus() == Book.Status.AVAILABLE){
                 available.add(b);
             }
         }
@@ -38,6 +38,27 @@ public class Catalogue {
 
     public void displayCatalogue(Borrower borrower) {
         System.out.println("Library Catalogue:");
+        String status = "";
+
+        for (Book b : catalogue) {
+//            if (b.getAvailable()) {
+//                status = "Available";
+//            } else if (b.getDueDate() != null) {
+//                status = "Checked Out";
+//                for (Book holds : borrower.getBookHolds()) {
+//                    if (b.getTitle().equals(holds.getTitle())) {
+//                        status = "On Hold";
+//                        break;
+//                    }
+//                }
+//            }
+
+            System.out.println("Title: " + b.getTitle());
+            System.out.println("Author: " + b.getAuthor());
+            System.out.println("Status: " + b.getStatus());
+            System.out.println("Due Date: " + b.getDueDate());
+            System.out.println("\n");
+        }
 
     }
 
