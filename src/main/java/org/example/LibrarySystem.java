@@ -24,47 +24,8 @@ public class LibrarySystem {
         return false;
     }
 
-    public boolean borrowBooks(Scanner input) {
-
-//        Scanner input = new Scanner(System.in);
-//        PrintWriter output = new PrintWriter(System.out);
-        output.println("Enter an available title to borrow: ");
-        output.flush();
-
-        String title = input.nextLine();
-
-        if (title == null) {
-            System.out.println("Please enter a title.");
-            return false;
-        }
-
-        for (int i = 0; i < init.getCatalogue().getCatalogueSize(); i++) {
-            Book currBook = init.catalogue.getBook(i);
-
-            if (currBook.getTitle().equals(title)) {
-                System.out.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
-
-                if (currBook.getStatus() == Book.Status.AVAILABLE) {
-                    currBook.setDueDate(LocalDate.now());
-                    currBook.setStatus(Book.Status.CHECKED_OUT);
-                    System.out.println("This book is available - borrowing confirmed! Due: " + currBook.getDueDate());
-                    return true;
-                } else {
-                    System.out.println("Sorry, this book is not available.");
-                    return false;
-                }
-            }
-        }
-        System.out.println("Book with this title is not in library.");
-        return false;
-    }
-
-    public void logout(){
-        currentBorrower = null;
-    }
-
     public void getOperations(PrintWriter output) {
-        output.println("\nAvailable operations:");
+        output.println("\nMENU: ");
         output.println("1. Borrow book");
         output.println("2. Return book");
         output.println("3. Hold book");
@@ -91,12 +52,11 @@ public class LibrarySystem {
         }
     }
 
-
     public void handleOperations(int choice) {
         switch (choice) {
             case 1:
                 displayCatalogue(currentBorrower);
-                borrowBooks(input);
+                borrowBooks(input, output);
                 break;
 
             case 2:
@@ -130,6 +90,64 @@ public class LibrarySystem {
             System.out.println("Due Date: " + b.getDueDate());
             System.out.println("\n");
         }
-
     }
+
+    public boolean borrowBooks(Scanner input, PrintWriter output) {
+
+        output.println("Enter an available title to borrow: ");
+        output.flush();
+
+        String title = input.nextLine();
+
+        if (title == null) {
+            System.out.println("Please enter a title.");
+            return false;
+        }
+        Book currBook = null;
+
+        for (int i = 0; i < init.getCatalogue().getCatalogueSize(); i++) {
+            currBook = init.catalogue.getBook(i);
+
+            if (currBook.getTitle().equals(title)) {
+                break;
+            }
+        }
+
+        if (currBook == null) {
+            System.out.println("Book with this title is not in library.");
+            return false;
+        }
+
+        System.out.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
+
+        if (currBook.getStatus() == Book.Status.AVAILABLE) {
+            if (currentBorrower.getBorrowCount() >= 3) {
+                output.println("You are at the borrowing limit - you can place a hold");
+                // hold func
+                return false;
+            }
+            currBook.setDueDate(LocalDate.now());
+            currBook.setStatus(Book.Status.CHECKED_OUT);
+            System.out.println("This book is available - borrowing confirmed! Due: " + currBook.getDueDate());
+            return true;
+
+        } else {
+            if (currentBorrower.hasHold(currBook)){
+                output.println("You already have a hold on this book");
+                return false;
+            } else if (currentBorrower.hasBorrowed(currBook)){
+                output.println("You already have this book checked out");
+                return false;
+            }
+            output.println("unavail - hold");
+            //hold func
+            return false;
+        }
+    }
+
+    public void logout(){
+        currentBorrower = null;
+    }
+
+
 }

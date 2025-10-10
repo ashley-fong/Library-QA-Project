@@ -31,6 +31,8 @@ public class Borrower {
         booksBorrowed.add(book);
     }
 
+    public boolean hasBorrowed(Book book) { return booksBorrowed.contains(book); }
+
     public void addBookHold(Book book){
         bookHolds.add(book);
     }
@@ -38,5 +40,8 @@ public class Borrower {
     public ArrayList<Book> getBookHolds() {
         return bookHolds;
     }
+
+    public boolean hasHold(Book book) { return bookHolds.contains(book); }
+
 
 }

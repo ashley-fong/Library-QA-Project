@@ -1,6 +1,8 @@
 package org.example;
 
 import java.time.LocalDate;
+import java.util.LinkedList;
+import java.util.Queue;
 
 public class Book {
     public enum Status {
@@ -13,6 +15,7 @@ public class Book {
     String author;
     Status status;
     LocalDate dueDate;
+    Queue<Borrower> holdQueue = new LinkedList<>();
 
     Book(String title, String author){
         this.title = title;
@@ -42,6 +45,10 @@ public class Book {
 
     public void setDueDate(LocalDate date){
         this.dueDate = date;
+    }
+
+    public boolean inHoldQueue(Borrower borrower) {
+        return holdQueue.contains(borrower);
     }
 
 }

@@ -410,7 +410,7 @@ public class LibraryTest {
 
         Scanner title = new Scanner("Hunger Games");
 
-        boolean s = system.borrowBooks(title);
+        boolean s = system.borrowBooks(title, new PrintWriter(System.out));
 
         assertTrue(s);
     }
@@ -439,9 +439,190 @@ public class LibraryTest {
         book4.setDueDate(LocalDate.now());
 
         Scanner title = new Scanner("The Maze Runner");
-
-        boolean s = system.borrowBooks(title);
+        boolean s = system.borrowBooks(title, new PrintWriter(System.out));
 
         assertFalse(s);
+    }
+
+    @Test
+    @DisplayName("Book is unavailable - offer hold")
+    void RESP_11_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        // checked out by current
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+        // checked out by other
+        Book book3 = catalogue.getBook(2);
+        book3.setStatus(Book.Status.CHECKED_OUT);
+        book3.setDueDate(LocalDate.now());
+        // alr on hold by curr
+        Book book4 = catalogue.getBook(3);
+        borrower.addBookHold(book3);
+        book4.setStatus(Book.Status.ON_HOLD);
+        book4.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("The Maze Runner");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+
+        assertFalse(s);
+        assertTrue(output.toString().contains("This is currently unavailable - you can hold"));
+    }
+
+    @Test
+    @DisplayName("Book is unavailable - user already has hold")
+    void RESP_11_test_02() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        // checked out by current
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+        // checked out by other
+        Book book3 = catalogue.getBook(2);
+        book3.setStatus(Book.Status.CHECKED_OUT);
+        book3.setDueDate(LocalDate.now());
+        // alr on hold by curr
+        Book book4 = catalogue.getBook(3);
+        borrower.addBookHold(book3);
+        book4.setStatus(Book.Status.ON_HOLD);
+        book4.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("Divergent");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+
+        assertFalse(s);
+        assertTrue(output.toString().contains("Already have hold"));
+    }
+
+    @Test
+    @DisplayName("Book is unavailable - user has book borrowed")
+    void RESP_11_test_03() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        // checked out by current
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+        // checked out by other
+        Book book3 = catalogue.getBook(2);
+        book3.setStatus(Book.Status.CHECKED_OUT);
+        book3.setDueDate(LocalDate.now());
+        // alr on hold by curr
+        Book book4 = catalogue.getBook(3);
+        borrower.addBookHold(book3);
+        book4.setStatus(Book.Status.ON_HOLD);
+        book4.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("The Maze Runner");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+
+        assertFalse(s);
+        assertTrue(output.toString().contains("Book is checked out"));
+    }
+
+    @Test
+    @DisplayName("Book is available - user at limit")
+    void RESP_11_test_04() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        // checked out by current
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+        // checked out by other
+        Book book3 = catalogue.getBook(2);
+        book3.setStatus(Book.Status.CHECKED_OUT);
+        book3.setDueDate(LocalDate.now());
+        // alr on hold by curr
+        Book book4 = catalogue.getBook(3);
+        borrower.addBookHold(book3);
+        book4.setStatus(Book.Status.ON_HOLD);
+        book4.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("The Maze Runner");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+
+        assertFalse(s);
+        assertTrue(output.toString().contains("You are at limit"));
+    }
+
+    @Test
+    @DisplayName("Book is unavailable - user wants to hold")
+    void RESP_11_test_05() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        // checked out by current
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+        // checked out by other
+        Book book3 = catalogue.getBook(2);
+        book3.setStatus(Book.Status.CHECKED_OUT);
+        book3.setDueDate(LocalDate.now());
+        // alr on hold by curr
+        Book book4 = catalogue.getBook(3);
+        borrower.addBookHold(book3);
+        book4.setStatus(Book.Status.ON_HOLD);
+        book4.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("The Maze Runner");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+
+        assertFalse(s);
+        assertTrue(output.toString().contains("This is currently unavailable - you can hold"));
+
+        assertEquals(2, system.getCurrentBorrower().getBookHolds().size());
     }
 }
