@@ -1,11 +1,18 @@
 package org.example;
 
+import java.io.PrintWriter;
 import java.time.LocalDate;
-import java.util.ArrayList;
+import java.util.Scanner;
 
 public class LibrarySystem {
     Initializations init = new Initializations();
+    Scanner input = new Scanner(System.in);
+    PrintWriter output = new PrintWriter(System.out);
     Borrower currentBorrower;
+
+    public Borrower getCurrentBorrower(){
+        return currentBorrower;
+    }
 
     public boolean authenticate(String username, String password) {
         for (Borrower borrower : init.getAccounts()) {
@@ -17,11 +24,15 @@ public class LibrarySystem {
         return false;
     }
 
-    public Borrower getCurrentBorrower(){
-        return currentBorrower;
-    }
+    public boolean borrowBooks(Scanner input) {
 
-    public boolean borrow(String title) {
+//        Scanner input = new Scanner(System.in);
+//        PrintWriter output = new PrintWriter(System.out);
+        output.println("Enter an available title to borrow: ");
+        output.flush();
+
+        String title = input.nextLine();
+
         if (title == null) {
             System.out.println("Please enter a title.");
             return false;
@@ -35,6 +46,7 @@ public class LibrarySystem {
 
                 if (currBook.getStatus() == Book.Status.AVAILABLE) {
                     currBook.setDueDate(LocalDate.now());
+                    currBook.setStatus(Book.Status.CHECKED_OUT);
                     System.out.println("This book is available - borrowing confirmed! Due: " + currBook.getDueDate());
                     return true;
                 } else {
@@ -47,23 +59,63 @@ public class LibrarySystem {
         return false;
     }
 
-//    public Book.Status borrow(Book book){
-//        return book.getStatus();
-//    }
-
     public void logout(){
         currentBorrower = null;
     }
 
-    public ArrayList<String> getAvailableOperations() {
-        ArrayList<String> operations = new ArrayList<>();
-        if (currentBorrower != null) {
-            operations.add("Borrow books");
-            operations.add("Return books");
-            operations.add("Hold books");
-            operations.add("Logout");
+    public void getOperations(PrintWriter output) {
+        output.println("\nAvailable operations:");
+        output.println("1. Borrow book");
+        output.println("2. Return book");
+        output.println("3. Hold book");
+        output.println("4. Logout");
+        output.print("Select an option: ");
+        output.flush();
+    }
+
+    public void chooseOperations(Scanner input, PrintWriter output) {
+
+        int choice = -1;
+        while (choice != 4) {
+            getOperations(output);
+
+            if (input.hasNextInt()) {
+                choice = input.nextInt();
+                input.nextLine();
+                handleOperations(choice);
+            } else {
+                output.println("Invalid input. Enter a number.");
+                output.flush();
+                input.nextLine();
+            }
         }
-        return operations;
+    }
+
+
+    public void handleOperations(int choice) {
+        switch (choice) {
+            case 1:
+                displayCatalogue(currentBorrower);
+                borrowBooks(input);
+                break;
+
+            case 2:
+                System.out.println("Return book");
+                break;
+
+            case 3:
+                System.out.println("Hold book");
+                break;
+
+            case 4:
+                System.out.println("Logging out.");
+                logout();
+                break;
+
+            default:
+                System.out.println("Invalid option. Try again.");
+                break;
+        }
     }
 
     public void displayCatalogue(Borrower borrower) {

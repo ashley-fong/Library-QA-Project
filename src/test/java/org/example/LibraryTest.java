@@ -3,8 +3,11 @@ package org.example;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -260,12 +263,15 @@ public class LibraryTest {
 
         system.authenticate("ashahlee", "password123");
 
-        ArrayList<String> operations = system.getAvailableOperations();
+        StringWriter output = new StringWriter();
 
-        assertEquals("Borrow books", operations.get(0));
-        assertEquals("Return books", operations.get(1));
-        assertEquals("Hold books", operations.get(2));
-        assertEquals("Logout", operations.get(3));
+        system.getOperations(new PrintWriter(output));
+        output.flush();
+
+        assertTrue(output.toString().contains("Borrow book"));
+        assertTrue(output.toString().contains("Return book"));
+        assertTrue(output.toString().contains("Hold book"));
+        assertTrue(output.toString().contains("Logout"));
 
     }
 
@@ -402,7 +408,9 @@ public class LibraryTest {
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
-        boolean s = system.borrow("Hunger Games");
+        Scanner title = new Scanner("Hunger Games");
+
+        boolean s = system.borrowBooks(title);
 
         assertTrue(s);
     }
@@ -430,7 +438,9 @@ public class LibraryTest {
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
-        boolean s = system.borrow("The Maze Runner");
+        Scanner title = new Scanner("The Maze Runner");
+
+        boolean s = system.borrowBooks(title);
 
         assertFalse(s);
     }
