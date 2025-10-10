@@ -1,5 +1,6 @@
 package org.example;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class LibrarySystem {
@@ -20,9 +21,35 @@ public class LibrarySystem {
         return currentBorrower;
     }
 
-    public Book.Status borrow(Book book){
-        return book.getStatus();
+    public boolean borrow(String title) {
+        if (title == null) {
+            System.out.println("Please enter a title.");
+            return false;
+        }
+
+        for (int i = 0; i < init.getCatalogue().getCatalogueSize(); i++) {
+            Book currBook = init.catalogue.getBook(i);
+
+            if (currBook.getTitle().equals(title)) {
+                System.out.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
+
+                if (currBook.getStatus() == Book.Status.AVAILABLE) {
+                    currBook.setDueDate(LocalDate.now());
+                    System.out.println("This book is available - borrowing confirmed! Due: " + currBook.getDueDate());
+                    return true;
+                } else {
+                    System.out.println("Sorry, this book is not available.");
+                    return false;
+                }
+            }
+        }
+        System.out.println("Book with this title is not in library.");
+        return false;
     }
+
+//    public Book.Status borrow(Book book){
+//        return book.getStatus();
+//    }
 
     public void logout(){
         currentBorrower = null;

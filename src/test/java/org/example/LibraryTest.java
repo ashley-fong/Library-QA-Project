@@ -402,9 +402,9 @@ public class LibraryTest {
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
-        Book.Status s = system.borrow(book2);
+        boolean s = system.borrow("Hunger Games");
 
-        assertEquals(Book.Status.AVAILABLE, s);
+        assertTrue(s);
     }
 
     @Test
@@ -430,8 +430,8 @@ public class LibraryTest {
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
-        Book.Status s = system.borrow(book3);
+        boolean s = system.borrow("The Maze Runner");
 
-        assertEquals(Book.Status.CHECKED_OUT, s);
+        assertFalse(s);
     }
 }
