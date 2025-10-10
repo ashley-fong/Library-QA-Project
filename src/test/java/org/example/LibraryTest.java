@@ -378,4 +378,60 @@ public class LibraryTest {
             }
         }
     }
+
+    @Test
+    @DisplayName("User selects available book to borrow")
+    void RESP_10_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        Book book2 = catalogue.getBook(1);
+        Book book3 = catalogue.getBook(2);
+        book3.setStatus(Book.Status.CHECKED_OUT);
+        book3.setDueDate(LocalDate.now());
+
+        Book book4 = catalogue.getBook(3);
+        borrower.addBookHold(book3);
+        book4.setStatus(Book.Status.ON_HOLD);
+        book4.setDueDate(LocalDate.now());
+
+        Book.Status s = system.borrow(book2);
+
+        assertEquals(Book.Status.AVAILABLE, s);
+    }
+
+    @Test
+    @DisplayName("User selects unavailable book to borrow")
+    void RESP_10_test_02() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        Book book2 = catalogue.getBook(1);
+        Book book3 = catalogue.getBook(2);
+        book3.setStatus(Book.Status.CHECKED_OUT);
+        book3.setDueDate(LocalDate.now());
+
+        Book book4 = catalogue.getBook(3);
+        borrower.addBookHold(book3);
+        book4.setStatus(Book.Status.ON_HOLD);
+        book4.setDueDate(LocalDate.now());
+
+        Book.Status s = system.borrow(book3);
+
+        assertEquals(Book.Status.CHECKED_OUT, s);
+    }
 }

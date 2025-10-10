@@ -20,6 +20,10 @@ public class LibrarySystem {
         return currentBorrower;
     }
 
+    public Book.Status borrow(Book book){
+        return book.getStatus();
+    }
+
     public void logout(){
         currentBorrower = null;
     }
