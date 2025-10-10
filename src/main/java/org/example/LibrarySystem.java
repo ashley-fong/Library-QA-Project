@@ -2,26 +2,12 @@ package org.example;
 
 import java.util.ArrayList;
 
-public class InitializeAccounts {
-    ArrayList<Borrower> accounts = new ArrayList<>();
+public class LibrarySystem {
+    Initializations init = new Initializations();
     Borrower currentBorrower;
 
-    public InitializeAccounts(){
-        accounts.add(new Borrower("ashahlee", "password123"));
-        accounts.add(new Borrower("lukescott3", "ravenshoops"));
-        accounts.add(new Borrower("rgilmore", "starshollow"));
-    }
-
-    public Borrower getBorrower(int index){
-        return accounts.get(index);
-    }
-
-    public int getAccountSize(){
-        return accounts.size();
-    }
-
     public boolean authenticate(String username, String password) {
-        for (Borrower borrower : accounts) {
+        for (Borrower borrower : init.getAccounts()) {
             if (borrower.getUsername().equals(username) && borrower.getPassword().equals(password)) {
                 currentBorrower = borrower;
                 return true;
@@ -49,5 +35,18 @@ public class InitializeAccounts {
         return operations;
     }
 
+    public void displayCatalogue(Borrower borrower) {
+        System.out.println("Library Catalogue:");
 
+        for (int i = 0; i < init.getCatalogue().getCatalogueSize(); i++){
+            Book b = init.getCatalogue().getBook(i);
+
+            System.out.println("Title: " + b.getTitle());
+            System.out.println("Author: " + b.getAuthor());
+            System.out.println("Status: " + b.getStatus());
+            System.out.println("Due Date: " + b.getDueDate());
+            System.out.println("\n");
+        }
+
+    }
 }

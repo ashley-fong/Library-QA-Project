@@ -1,8 +1,11 @@
 package org.example;
 
-public class InitializeLibrary {
+import java.util.ArrayList;
+
+public class Initializations {
 
     Catalogue catalogue = new Catalogue();
+    ArrayList<Borrower> accounts = new ArrayList<>();
 
     public Catalogue initializeLibrary(){
         catalogue.addBook(new Book("Great Gatsby", "F. Scott FitzGerald"));
@@ -27,4 +30,28 @@ public class InitializeLibrary {
         catalogue.addBook(new Book("Life of Pi", "Yann Martel"));
         return catalogue;
     }
+
+    public ArrayList<Borrower> initializeAccounts(){
+        accounts.add(new Borrower("ashahlee", "password123"));
+        accounts.add(new Borrower("lukescott3", "ravenshoops"));
+        accounts.add(new Borrower("rgilmore", "starshollow"));
+        return accounts;
+    }
+
+    public ArrayList<Borrower> getAccounts(){
+        return accounts;
+    }
+
+    public Borrower getBorrower(int index){
+        return accounts.get(index);
+    }
+
+    public int getAccountSize(){
+        return accounts.size();
+    }
+
+    public Catalogue getCatalogue(){
+        return catalogue;
+    }
+
 }

@@ -6,16 +6,15 @@ import java.util.ArrayList;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Library {
     public static void main(String[] args) {
-        InitializeLibrary library = new InitializeLibrary();
-        Catalogue catalogue = library.initializeLibrary();
-
-        InitializeAccounts accounts = new InitializeAccounts();
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        ArrayList<Borrower> accounts = system.init.initializeAccounts();
 
         // HARDCODED
-        accounts.authenticate("ashahlee", "password123");
+        system.authenticate("ashahlee", "password123");
 
-        if (accounts.getCurrentBorrower() != null) {
-            ArrayList<String> operations = accounts.getAvailableOperations();
+        if (system.getCurrentBorrower() != null) {
+            ArrayList<String> operations = system.getAvailableOperations();
             for (int i = 0; i < operations.size(); i++) {
                 System.out.println(operations.get(i));
             }
