@@ -97,49 +97,64 @@ public class LibrarySystem {
         output.println("Enter an available title to borrow: ");
         output.flush();
 
-        String title = input.nextLine();
-
-        if (title == null) {
-            System.out.println("Please enter a title.");
+        if (!input.hasNextLine()) {
+            output.println("Please enter a title.");
+            output.flush();
             return false;
         }
+
+        String title = input.nextLine();
+
         Book currBook = null;
 
         for (int i = 0; i < init.getCatalogue().getCatalogueSize(); i++) {
-            currBook = init.catalogue.getBook(i);
-
-            if (currBook.getTitle().equals(title)) {
+            if (init.getCatalogue().getBook(i).getTitle().equals(title)) {
+                currBook = init.catalogue.getBook(i);
                 break;
             }
         }
 
         if (currBook == null) {
-            System.out.println("Book with this title is not in library.");
+            output.println("Book with this title is not in library.");
+            output.flush();
             return false;
         }
 
-        System.out.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
+        output.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
+        output.flush();
 
         if (currBook.getStatus() == Book.Status.AVAILABLE) {
             if (currentBorrower.getBorrowCount() >= 3) {
                 output.println("You are at the borrowing limit - you can place a hold");
+                output.flush();
+                currentBorrower.addBookHold(currBook);
+                currBook.holdQueue.add(currentBorrower);
                 // hold func
                 return false;
             }
             currBook.setDueDate(LocalDate.now());
             currBook.setStatus(Book.Status.CHECKED_OUT);
-            System.out.println("This book is available - borrowing confirmed! Due: " + currBook.getDueDate());
+            currentBorrower.addBooksBorrowed(currBook);
+            output.println("This book is available - borrowing confirmed! Due: " + currBook.getDueDate());
+            output.flush();
             return true;
 
         } else {
             if (currentBorrower.hasHold(currBook)){
                 output.println("You already have a hold on this book");
+                output.flush();
+
                 return false;
             } else if (currentBorrower.hasBorrowed(currBook)){
                 output.println("You already have this book checked out");
+                output.flush();
+
                 return false;
             }
-            output.println("unavail - hold");
+            output.println("This book is unavailable - you can place a hold");
+            output.flush();
+            currentBorrower.addBookHold(currBook);
+            currBook.holdQueue.add(currentBorrower);
             //hold func
             return false;
         }

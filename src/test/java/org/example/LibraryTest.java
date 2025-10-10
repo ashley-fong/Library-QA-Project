@@ -467,7 +467,7 @@ public class LibraryTest {
         book3.setDueDate(LocalDate.now());
         // alr on hold by curr
         Book book4 = catalogue.getBook(3);
-        borrower.addBookHold(book3);
+        borrower.addBookHold(book4);
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
@@ -477,7 +477,7 @@ public class LibraryTest {
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         assertFalse(s);
-        assertTrue(output.toString().contains("This is currently unavailable - you can hold"));
+        assertTrue(output.toString().contains("This book is unavailable - you can place a hold"));
     }
 
     @Test
@@ -503,7 +503,7 @@ public class LibraryTest {
         book3.setDueDate(LocalDate.now());
         // alr on hold by curr
         Book book4 = catalogue.getBook(3);
-        borrower.addBookHold(book3);
+        borrower.addBookHold(book4);
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
@@ -513,7 +513,7 @@ public class LibraryTest {
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         assertFalse(s);
-        assertTrue(output.toString().contains("Already have hold"));
+        assertTrue(output.toString().contains("You already have a hold on this book"));
     }
 
     @Test
@@ -545,11 +545,11 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("The Maze Runner");
+        Scanner title = new Scanner("Great Gatsby");
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         assertFalse(s);
-        assertTrue(output.toString().contains("Book is checked out"));
+        assertTrue(output.toString().contains("You already have this book checked out"));
     }
 
     @Test
@@ -562,34 +562,32 @@ public class LibraryTest {
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
 
-        // checked out by current
         Book book1 = catalogue.getBook(0);
         borrower.addBooksBorrowed(book1);
         book1.setStatus(Book.Status.CHECKED_OUT);
         book1.setDueDate(LocalDate.now());
         // avail
         Book book2 = catalogue.getBook(1);
-        // checked out by other
         Book book3 = catalogue.getBook(2);
+        borrower.addBooksBorrowed(book3);
         book3.setStatus(Book.Status.CHECKED_OUT);
         book3.setDueDate(LocalDate.now());
-        // alr on hold by curr
         Book book4 = catalogue.getBook(3);
-        borrower.addBookHold(book3);
-        book4.setStatus(Book.Status.ON_HOLD);
+        borrower.addBooksBorrowed(book3);
+        book4.setStatus(Book.Status.CHECKED_OUT);
         book4.setDueDate(LocalDate.now());
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("The Maze Runner");
+        Scanner title = new Scanner("Hunger Games");
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         assertFalse(s);
-        assertTrue(output.toString().contains("You are at limit"));
+        assertTrue(output.toString().contains("You are at the borrowing limit - you can place a hold"));
     }
 
     @Test
-    @DisplayName("Book is unavailable - user wants to hold")
+    @DisplayName("Book is unavailable - user places a hold")
     void RESP_11_test_05() {
         LibrarySystem system = new LibrarySystem();
         Catalogue catalogue = system.init.initializeLibrary();
@@ -611,7 +609,7 @@ public class LibraryTest {
         book3.setDueDate(LocalDate.now());
         // alr on hold by curr
         Book book4 = catalogue.getBook(3);
-        borrower.addBookHold(book3);
+        borrower.addBookHold(book4);
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
@@ -621,8 +619,9 @@ public class LibraryTest {
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         assertFalse(s);
-        assertTrue(output.toString().contains("This is currently unavailable - you can hold"));
+        assertTrue(output.toString().contains("This book is unavailable - you can place a hold"));
 
         assertEquals(2, system.getCurrentBorrower().getBookHolds().size());
+        assertEquals(1, book3.holdQueue.size());
     }
 }
