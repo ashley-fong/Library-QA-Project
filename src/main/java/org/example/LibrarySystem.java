@@ -133,10 +133,10 @@ public class LibrarySystem {
                 return false;
             }
             currBook.setDueDate(LocalDate.now());
-            currBook.setStatus(Book.Status.CHECKED_OUT);
-            currentBorrower.addBooksBorrowed(currBook);
             output.println("This book is available - borrowing confirmed! Due: " + currBook.getDueDate());
             output.flush();
+            currBook.setStatus(Book.Status.CHECKED_OUT);
+            currentBorrower.addBooksBorrowed(currBook);
             return true;
 
         } else {

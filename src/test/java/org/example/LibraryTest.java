@@ -624,4 +624,71 @@ public class LibraryTest {
         assertEquals(2, system.getCurrentBorrower().getBookHolds().size());
         assertEquals(1, book3.holdQueue.size());
     }
+
+    @Test
+    @DisplayName("User is eligible to borrow book (has space)")
+    void RESP_12_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+        Book book3 = catalogue.getBook(2);
+        borrower.addBooksBorrowed(book3);
+        book3.setStatus(Book.Status.CHECKED_OUT);
+        book3.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("Hunger Games");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+
+        assertTrue(s);
+        assertEquals(2, borrower.getBorrowCount());
+        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("book is available"));
+    }
+
+    @Test
+    @DisplayName("User is not eligible (at max borrowing limit)")
+    void RESP_12_test_02() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+        Book book3 = catalogue.getBook(2);
+        borrower.addBooksBorrowed(book3);
+        book3.setStatus(Book.Status.CHECKED_OUT);
+        book3.setDueDate(LocalDate.now());
+        Book book4 = catalogue.getBook(3);
+        borrower.addBooksBorrowed(book4);
+        book4.setStatus(Book.Status.CHECKED_OUT);
+        book4.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("Hunger Games");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+
+        assertFalse(s);
+        assertEquals(3, borrower.getBorrowCount());
+        assertTrue(output.toString().contains("You are at the borrowing limit"));
+    }
 }
