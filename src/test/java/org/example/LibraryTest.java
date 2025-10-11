@@ -646,15 +646,18 @@ public class LibraryTest {
         book3.setStatus(Book.Status.CHECKED_OUT);
         book3.setDueDate(LocalDate.now());
 
+        assertEquals(2, borrower.getBorrowCount());
+
         StringWriter output = new StringWriter();
 
         Scanner title = new Scanner("Hunger Games");
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(s);
-        assertEquals(2, borrower.getBorrowCount());
+        assertEquals(3, borrower.getBorrowCount());
         assertTrue(output.toString().contains("You are eligible"));
         assertTrue(output.toString().contains("book is available"));
+
     }
 
     @Test

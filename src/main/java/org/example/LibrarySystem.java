@@ -133,6 +133,7 @@ public class LibrarySystem {
                 return false;
             }
             currBook.setDueDate(LocalDate.now());
+            output.println("You are eligible to borrow (" + currentBorrower.getBorrowCount() + " book(s) currently borrowed)");
             output.println("This book is available - borrowing confirmed! Due: " + currBook.getDueDate());
             output.flush();
             currBook.setStatus(Book.Status.CHECKED_OUT);
