@@ -133,12 +133,18 @@ public class LibrarySystem {
                 return false;
             }
             output.println("This book is available.");
-            output.println("You are eligible to borrow (" + currentBorrower.getBorrowCount() + " book(s) currently borrowed)");
+            output.println("You are eligible to borrow (" + currentBorrower.getBorrowCount() + " book(s) currently borrowed).");
+            output.println("Press Enter to confirm you would like to borrow " + title +".");
+            output.flush();
+            input.nextLine();
             currBook.setDueDate(LocalDate.now());
             currBook.setStatus(Book.Status.CHECKED_OUT);
             currentBorrower.addBooksBorrowed(currBook);
-            output.println("You now have " + currentBorrower.getBorrowCount() + " book(s) currently borrowed");
+            output.println("Borrowing confirmed! " + title + " is due: " + currBook.getDueDate() + ".");
+            output.println("You now have " + currentBorrower.getBorrowCount() + " book(s) currently borrowed.");
+            output.println("Press Enter to acknowledge completion.");
             output.flush();
+            input.nextLine();
             return true;
 
         } else {

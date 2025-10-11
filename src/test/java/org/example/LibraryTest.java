@@ -408,7 +408,7 @@ public class LibraryTest {
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
-        Scanner title = new Scanner("Hunger Games");
+        Scanner title = new Scanner("Hunger Games\n \n \n");
 
         boolean s = system.borrowBooks(title, new PrintWriter(System.out));
 
@@ -650,7 +650,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games");
+        Scanner title = new Scanner("Hunger Games\n \n \n");
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(s);
@@ -714,7 +714,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games");
+        Scanner title = new Scanner("Hunger Games\n \n \n");
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         LocalDate due = LocalDate.of(2025, 10, 25);
@@ -744,7 +744,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games");
+        Scanner title = new Scanner("Hunger Games\n \n \n");
         boolean s = system.borrowBooks(title, new PrintWriter(output));
         LocalDate due = LocalDate.of(2025, 10, 25);
 
@@ -775,7 +775,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games");
+        Scanner title = new Scanner("Hunger Games\n \n \n");
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(s);
@@ -787,7 +787,7 @@ public class LibraryTest {
     }
 
     @Test
-    @DisplayName("System display borrow confirmation with due date")
+    @DisplayName("System displays borrow confirmation with due date")
     void RESP_15_test_01() {
         LibrarySystem system = new LibrarySystem();
         Catalogue catalogue = system.init.initializeLibrary();
@@ -805,7 +805,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games");
+        Scanner title = new Scanner("Hunger Games\n \n \n");
         boolean s = system.borrowBooks(title, new PrintWriter(output));
 
         LocalDate due = LocalDate.of(2025, 10, 25);
