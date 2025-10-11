@@ -786,5 +786,36 @@ public class LibraryTest {
 
     }
 
+    @Test
+    @DisplayName("System display borrow confirmation with due date")
+    void RESP_15_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("Hunger Games");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+
+        LocalDate due = LocalDate.of(2025, 10, 25);
+
+        assertTrue(s);
+        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("book is available"));
+        assertTrue(output.toString().contains("Borrowing confirmed"));
+        assertTrue(output.toString().contains(due.toString()));
+
+    }
 
 }
