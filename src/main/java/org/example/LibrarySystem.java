@@ -92,7 +92,7 @@ public class LibrarySystem {
         }
     }
 
-    public boolean borrowBooks(Scanner input, PrintWriter output) {
+    public void borrowBooks(Scanner input, PrintWriter output) {
 
         output.println("Enter an available title to borrow: ");
         output.flush();
@@ -100,7 +100,6 @@ public class LibrarySystem {
         if (!input.hasNextLine()) {
             output.println("Please enter a title.");
             output.flush();
-            return false;
         }
 
         String title = input.nextLine();
@@ -117,22 +116,24 @@ public class LibrarySystem {
         if (currBook == null) {
             output.println("Book with this title is not in library.");
             output.flush();
-            return false;
+            return;
         }
 
         output.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
         output.flush();
 
         if (currBook.getStatus() == Book.Status.AVAILABLE) {
+            output.println("This book is available.");
             if (currentBorrower.getBorrowCount() >= 3) {
                 output.println("You are at the borrowing limit - you can place a hold");
                 output.flush();
                 currentBorrower.addBookHold(currBook);
                 currBook.holdQueue.add(currentBorrower);
                 // hold func
-                return false;
+//                borrowBooks(input, output);
+                return;
+
             }
-            output.println("This book is available.");
             output.println("You are eligible to borrow (" + currentBorrower.getBorrowCount() + " book(s) currently borrowed).");
             output.println("Press Enter to confirm you would like to borrow " + title +".");
             output.flush();
@@ -145,27 +146,28 @@ public class LibrarySystem {
             output.println("Press Enter to acknowledge completion.");
             output.flush();
             input.nextLine();
-            return true;
+            chooseOperations(input, output);
 
         } else {
             if (currentBorrower.hasHold(currBook)){
                 output.println("You already have a hold on this book");
                 output.flush();
+//                borrowBooks(input, output);
 
-                return false;
             } else if (currentBorrower.hasBorrowed(currBook)){
                 output.println("You already have this book checked out");
                 output.flush();
+//                borrowBooks(input, output);
 
-                return false;
             }
             output.println("This book is unavailable - you can place a hold");
             output.flush();
             currentBorrower.addBookHold(currBook);
             currBook.holdQueue.add(currentBorrower);
             //hold func
-            return false;
+
         }
+
     }
 
     public void logout(){
