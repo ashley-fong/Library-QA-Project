@@ -14,6 +14,32 @@ public class LibrarySystem {
         return currentBorrower;
     }
 
+    public void welcome(){
+        output.println("Welcome to the Library System!");
+        output.flush();
+
+        boolean login = false;
+
+        while (!login) {
+            output.print("Enter username: ");
+            output.flush();
+            String username = input.nextLine();
+            output.print("Enter password: ");
+            output.flush();
+            String password = input.nextLine();
+
+//            login = authenticate(username, password);
+
+            // HARDCODED
+            login = authenticate("ashahlee", "password123");
+
+            if (!login){
+                output.println("Authentication failed.");
+            }
+        }
+        chooseOperations(input, output);
+    }
+
     public boolean authenticate(String username, String password) {
         for (Borrower borrower : init.getAccounts()) {
             if (borrower.getUsername().equals(username) && borrower.getPassword().equals(password)) {
@@ -127,10 +153,7 @@ public class LibrarySystem {
             if (currentBorrower.getBorrowCount() >= 3) {
                 output.println("You are at the borrowing limit - you can place a hold");
                 output.flush();
-                currentBorrower.addBookHold(currBook);
-                currBook.holdQueue.add(currentBorrower);
-                // hold func
-//                borrowBooks(input, output);
+                holdBooks(currBook, input, output);
                 return;
 
             }
@@ -162,17 +185,26 @@ public class LibrarySystem {
             }
             output.println("This book is unavailable - you can place a hold");
             output.flush();
-            currentBorrower.addBookHold(currBook);
-            currBook.holdQueue.add(currentBorrower);
+            holdBooks(currBook, input, output);
             //hold func
-
         }
+    }
 
+    public void holdBooks(Book book, Scanner input, PrintWriter output) {
+        output.println("Press Enter to confirm you would like to hold " + book.getTitle() + ".");
+        output.flush();
+        input.nextLine();
+        currentBorrower.addBookHold(book);
+        book.holdQueue.add(currentBorrower);
+        output.println("Hold confirmed! You are in the queue for " + book.getTitle() + ".");
+        output.println("Press Enter to acknowledge completion.");
+        output.flush();
+        input.nextLine();
+//                borrowBooks(input, output);
     }
 
     public void logout(){
         currentBorrower = null;
-
     }
 
 

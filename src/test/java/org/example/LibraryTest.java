@@ -438,7 +438,7 @@ public class LibraryTest {
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
-        Scanner title = new Scanner("The Maze Runner");
+        Scanner title = new Scanner("The Maze Runner\n \n \n");
         assertEquals(Book.Status.CHECKED_OUT, book3.getStatus());
 
         system.borrowBooks(title, new PrintWriter(System.out));
@@ -509,7 +509,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Divergent");
+        Scanner title = new Scanner("Divergent\n \n \n");
         system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(output.toString().contains("You already have a hold on this book"));
@@ -544,7 +544,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Great Gatsby");
+        Scanner title = new Scanner("Great Gatsby\n \n \n");
         system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(output.toString().contains("You already have this book checked out"));
@@ -612,7 +612,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("The Maze Runner");
+        Scanner title = new Scanner("The Maze Runner\n \n \n \n \n");
         system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(output.toString().contains("This book is unavailable - you can place a hold"));
