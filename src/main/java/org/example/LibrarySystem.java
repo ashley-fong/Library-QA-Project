@@ -132,12 +132,13 @@ public class LibrarySystem {
                 // hold func
                 return false;
             }
-            currBook.setDueDate(LocalDate.now());
-            output.println("You are eligible to borrow (" + currentBorrower.getBorrowCount() + " book(s) currently borrowed)");
             output.println("This book is available.");
-            output.flush();
+            output.println("You are eligible to borrow (" + currentBorrower.getBorrowCount() + " book(s) currently borrowed)");
+            currBook.setDueDate(LocalDate.now());
             currBook.setStatus(Book.Status.CHECKED_OUT);
             currentBorrower.addBooksBorrowed(currBook);
+            output.println("You now have " + currentBorrower.getBorrowCount() + " book(s) currently borrowed");
+            output.flush();
             return true;
 
         } else {
@@ -163,6 +164,7 @@ public class LibrarySystem {
 
     public void logout(){
         currentBorrower = null;
+
     }
 
 
