@@ -44,7 +44,7 @@ public class Book {
     }
 
     public void setDueDate(LocalDate date){
-        this.dueDate = date;
+        this.dueDate = date.plusDays(14);
     }
 
     public boolean inHoldQueue(Borrower borrower) {
