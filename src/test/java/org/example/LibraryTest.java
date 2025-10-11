@@ -656,7 +656,7 @@ public class LibraryTest {
         assertTrue(s);
         assertEquals(3, borrower.getBorrowCount());
         assertTrue(output.toString().contains("You are eligible"));
-        assertTrue(output.toString().contains("book is available - borrowing confirmed"));
+        assertTrue(output.toString().contains("book is available"));
 
     }
 
@@ -721,7 +721,70 @@ public class LibraryTest {
 
         assertTrue(s);
         assertTrue(output.toString().contains("You are eligible"));
-        assertTrue(output.toString().contains("book is available - borrowing confirmed"));
+        assertTrue(output.toString().contains("book is available"));
         assertEquals(due, book2.getDueDate());
     }
+
+    @Test
+    @DisplayName("Book has been updated to checked out and with correct due date")
+    void RESP_14_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("Hunger Games");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+        LocalDate due = LocalDate.of(2025, 10, 25);
+
+        assertTrue(s);
+        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("book is available"));
+        assertEquals(Book.Status.CHECKED_OUT, book2.getStatus());
+        assertEquals(due, book2.getDueDate());
+
+    }
+
+    @Test
+    @DisplayName("Borrower has been updated to have book in borrowed list")
+    void RESP_14_test_02() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+        // avail
+        Book book2 = catalogue.getBook(1);
+
+        StringWriter output = new StringWriter();
+
+        Scanner title = new Scanner("Hunger Games");
+        boolean s = system.borrowBooks(title, new PrintWriter(output));
+
+        assertTrue(s);
+        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("book is available"));
+        assertEquals(2, borrower.getBorrowCount());
+        assertTrue(borrower.hasBorrowed(book2));
+
+    }
+
+
 }
