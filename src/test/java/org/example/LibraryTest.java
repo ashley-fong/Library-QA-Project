@@ -739,7 +739,7 @@ public class LibraryTest {
 
         Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
         system.borrowBooks(title, new PrintWriter(output));
-        LocalDate due = LocalDate.of(2025, 10, 25);
+        LocalDate due = LocalDate.now().plusDays(14);
 
         assertTrue(output.toString().contains("You are eligible"));
         assertTrue(output.toString().contains("book is available"));
@@ -799,7 +799,7 @@ public class LibraryTest {
         Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
         system.borrowBooks(title, new PrintWriter(output));
 
-        LocalDate due = LocalDate.of(2025, 10, 25);
+        LocalDate due = LocalDate.now().plusDays(14);
 
         assertTrue(output.toString().contains("You are eligible"));
         assertTrue(output.toString().contains("book is available"));
@@ -949,6 +949,87 @@ public class LibraryTest {
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("not currently borrowed"));
+
+    }
+
+    @Test
+    @DisplayName("Returned book has a hold")
+    void RESP_19_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+
+        Borrower b2 = system.init.getBorrower(1);
+        book1.holdQueue.add(b2);
+
+        StringWriter output = new StringWriter();
+        Scanner input = new Scanner("Great Gatsby");
+
+        assertTrue(system.returnBooks(input, new PrintWriter(output)));
+        assertTrue(output.toString().contains("Great Gatsby"));
+        assertTrue(system.reserveBooks(book1));
+
+    }
+
+    @Test
+    @DisplayName("Returned book with hold is reserved for next in queue")
+    void RESP_19_test_02() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+
+        Borrower b2 = system.init.getBorrower(1);
+        book1.holdQueue.add(b2);
+
+        StringWriter output = new StringWriter();
+        Scanner input = new Scanner("Great Gatsby");
+
+        assertTrue(system.returnBooks(input, new PrintWriter(output)));
+        assertTrue(output.toString().contains("Great Gatsby"));
+        assertEquals(b2, book1.getReserved());
+
+    }
+
+    @Test
+    @DisplayName("Next borrower in queue receives message about book")
+    void RESP_19_test_03() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+
+        Borrower b2 = system.init.getBorrower(1);
+        book1.holdQueue.add(b2);
+
+        StringWriter output = new StringWriter();
+        Scanner input = new Scanner("Great Gatsby");
+
+        assertTrue(system.returnBooks(input, new PrintWriter(output)));
+        assertTrue(output.toString().contains("Great Gatsby"));
+        assertEquals("Great Gatsby by F. Scott FitzGerald is available for you to borrow.", borrower.getMessage());
 
     }
 

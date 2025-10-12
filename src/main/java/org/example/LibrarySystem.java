@@ -231,6 +231,14 @@ public class LibrarySystem {
         return true;
     }
 
+    public boolean reserveBooks(Book book){
+        if(book.holdQueue.isEmpty()){
+            return false;
+        } else {
+            return true;
+        }
+    }
+
     public void holdBooks(Book book, Scanner input, PrintWriter output) {
         output.println("Press Enter to confirm you would like to hold " + book.getTitle() + ".");
         output.flush();

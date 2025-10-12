@@ -16,6 +16,7 @@ public class Book {
     Status status;
     LocalDate dueDate;
     Queue<Borrower> holdQueue = new LinkedList<>();
+    Borrower reserved;
 
     Book(String title, String author){
         this.title = title;
@@ -55,4 +56,11 @@ public class Book {
         return holdQueue.contains(borrower);
     }
 
+    public Borrower getReserved() {
+        return reserved;
+    }
+
+    public void setReserved(Borrower b){
+        this.reserved = b;
+    }
 }

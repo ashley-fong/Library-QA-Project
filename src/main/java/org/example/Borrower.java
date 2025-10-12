@@ -7,12 +7,14 @@ public class Borrower {
     String password;
     ArrayList<Book> bookHolds;
     ArrayList<Book> booksBorrowed;
+    String message;
 
     Borrower(String username, String password){
         this.username = username;
         this.password = password;
         bookHolds = new ArrayList<>();
         booksBorrowed = new ArrayList<>();
+        message = null;
     }
 
     public String getUsername(){
@@ -46,6 +48,14 @@ public class Borrower {
     }
 
     public boolean hasHold(Book book) { return bookHolds.contains(book); }
+
+    public String getMessage(){
+        return message;
+    }
+
+    public void setMessage(String msg){
+        this.message = msg;
+    }
 
 
 }
