@@ -98,13 +98,13 @@ public class LibrarySystem {
                 break;
 
             default:
-                System.out.println("Invalid option. Try again.");
+                output.println("Invalid option. Try again.");
                 break;
         }
     }
 
     public void displayCatalogue(Borrower borrower) {
-        System.out.println("Library Catalogue:");
+        output.println("Library Catalogue:");
 
         for (int i = 0; i < init.getCatalogue().getCatalogueSize(); i++){
             Book b = init.getCatalogue().getBook(i);
@@ -272,6 +272,7 @@ public class LibrarySystem {
         output.flush();
         input.nextLine();
         currentBorrower = null;
+
     }
 
 
