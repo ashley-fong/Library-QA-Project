@@ -1033,4 +1033,62 @@ public class LibraryTest {
 
     }
 
+    @Test
+    @DisplayName("System and borrower acknowledge return")
+    void RESP_20_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+
+        Borrower b2 = system.init.getBorrower(1);
+        book1.holdQueue.add(b2);
+
+        StringWriter output = new StringWriter();
+        Scanner input = new Scanner("Great Gatsby");
+
+        assertTrue(system.returnBooks(input, new PrintWriter(output)));
+        assertTrue(output.toString().contains("Great Gatsby"));
+        assertTrue(output.toString().contains("Return confirmed!"));
+        assertTrue(output.toString().contains("Press Enter to acknowledge completion."));
+
+    }
+
+
+    @Test
+    @DisplayName("System returns to operations after return")
+    void RESP_20_test_02() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+
+        Borrower b2 = system.init.getBorrower(1);
+        book1.holdQueue.add(b2);
+
+        StringWriter output = new StringWriter();
+        Scanner input = new Scanner("Great Gatsby");
+
+        assertTrue(system.returnBooks(input, new PrintWriter(output)));
+        assertTrue(output.toString().contains("Return confirmed!"));
+
+        assertTrue(output.toString().contains("Borrow book"));
+        assertTrue(output.toString().contains("Return book"));
+        assertTrue(output.toString().contains("Hold book"));
+        assertTrue(output.toString().contains("Logout"));
+    }
 }
