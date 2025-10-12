@@ -190,6 +190,14 @@ public class LibrarySystem {
         }
     }
 
+    public boolean returnBooks() {
+        if (currentBorrower.getBorrowCount() > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public void holdBooks(Book book, Scanner input, PrintWriter output) {
         output.println("Press Enter to confirm you would like to hold " + book.getTitle() + ".");
         output.flush();

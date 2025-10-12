@@ -810,7 +810,7 @@ public class LibraryTest {
 
     @Test
     @DisplayName("System returns user to operations menu after borrow confirmation")
-    void RESP_16_test_01() {
+    void RESP_16_test_01()  {
         LibrarySystem system = new LibrarySystem();
         Catalogue catalogue = system.init.initializeLibrary();
         system.init.initializeAccounts();
@@ -838,6 +838,44 @@ public class LibraryTest {
         assertTrue(output.toString().contains("Return book"));
         assertTrue(output.toString().contains("Hold book"));
         assertTrue(output.toString().contains("Logout"));
+    }
+
+    @Test
+    @DisplayName("System presents borrower with currently borrowed books (1)")
+    void RESP_17_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+
+        assertTrue(system.returnBooks());
+        assertTrue(output.toString().contains("Great Gatsby"));
+    }
+
+    @Test
+    @DisplayName("Borrower does not have any currently borrowed books")
+    void RESP_17_test_02() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        StringWriter output = new StringWriter();
+
+        assertFalse(system.returnBooks());
+        assertTrue(output.toString().contains("no books currently borrowed"));
+
     }
 
 }
