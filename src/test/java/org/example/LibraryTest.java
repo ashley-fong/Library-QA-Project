@@ -856,8 +856,9 @@ public class LibraryTest {
         book1.setDueDate(LocalDate.now());
 
         StringWriter output = new StringWriter();
+        Scanner input = new Scanner("\n");
 
-        assertTrue(system.returnBooks(new PrintWriter(output)));
+        assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
     }
 
@@ -873,9 +874,59 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        assertFalse(system.returnBooks(new PrintWriter(output)));
+        Scanner input = new Scanner("\n");
+
+        assertFalse(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("no books currently borrowed"));
 
+    }
+
+    @Test
+    @DisplayName("Borrower selects a book that they are currently borrowing")
+    void RESP_18_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+        Scanner input = new Scanner("Great Gatsby");
+
+        assertTrue(system.returnBooks(input, new PrintWriter(output)));
+        assertTrue(output.toString().contains("Great Gatsby"));
+
+    }
+
+    @Test
+    @DisplayName("System updates library and borrower account for the selected book")
+    void RESP_18_test_02() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        Book book1 = catalogue.getBook(0);
+        borrower.addBooksBorrowed(book1);
+        book1.setStatus(Book.Status.CHECKED_OUT);
+        book1.setDueDate(LocalDate.now());
+
+        StringWriter output = new StringWriter();
+        Scanner input = new Scanner("Great Gatsby");
+
+        assertTrue(system.returnBooks(input, new PrintWriter(output)));
+        assertTrue(output.toString().contains("Great Gatsby"));
+        assertEquals(Book.Status.AVAILABLE, book1.getStatus());
+        assertEquals(0, borrower.getBorrowCount());
+        assertNull(book1.getDueDate());
     }
 
 }

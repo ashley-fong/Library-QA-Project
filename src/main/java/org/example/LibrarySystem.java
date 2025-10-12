@@ -86,7 +86,7 @@ public class LibrarySystem {
                 break;
 
             case 2:
-                returnBooks(output);
+                returnBooks(input, output);
                 break;
 
             case 3:
@@ -190,7 +190,7 @@ public class LibrarySystem {
         }
     }
 
-    public boolean returnBooks(PrintWriter output) {
+    public boolean returnBooks(Scanner input, PrintWriter output) {
         if (currentBorrower.getBorrowCount() <= 0) {
             output.println("You have no books currently borrowed.");
             output.flush();
@@ -200,7 +200,13 @@ public class LibrarySystem {
         output.println("Currently Borrowed Books: ");
         for (Book b : currentBorrower.getBooksBorrowed()){
             output.println(b.getTitle() + " by " + b.getAuthor() + ". Due Date: " + b.getDueDate());
+            output.flush();
         }
+
+        String title = input.nextLine();
+        output.println("You have selected: " + title);
+        output.flush();
+
         return true;
     }
 
