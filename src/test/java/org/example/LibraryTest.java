@@ -1113,4 +1113,23 @@ public class LibraryTest {
         String out = output.toString();
         assertTrue(out.contains("Press Enter to confirm logout."));
     }
+
+    @Test
+    @DisplayName("System clears the session of the current borrower")
+    void RESP_22_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        StringWriter output = new StringWriter();
+        Scanner input = new Scanner("3\n \n");
+
+        system.logout(input, new PrintWriter(output));
+        String out = output.toString();
+        assertTrue(out.contains("Press Enter to confirm logout."));
+        assertNull(system.getCurrentBorrower());
+    }
 }
