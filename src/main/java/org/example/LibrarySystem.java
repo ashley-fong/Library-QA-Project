@@ -15,33 +15,39 @@ public class LibrarySystem {
     }
 
     public void welcome(){
-        output.println("Welcome to the Library System!");
-        output.flush();
 
-        boolean login = false;
-
-        while (!login) {
-            output.print("Enter username: ");
+        while (true) {
+            boolean login = false;
+            output.println("Welcome to the Library System!");
             output.flush();
-            String username = input.nextLine();
-            output.print("Enter password: ");
-            output.flush();
-            String password = input.nextLine();
 
-            login = authenticate(username, password);
+            while (!login) {
+                output.print("Enter username: ");
+                output.flush();
+                String username = input.nextLine();
+                output.print("Enter password: ");
+                output.flush();
+                String password = input.nextLine();
 
-            // HARDCODED
+                login = authenticate(username, password);
+
+                // HARDCODED
 //            login = authenticate("ashahlee", "password123");
 
-            if (!login){
-                output.println("Authentication failed.");
+                if (!login) {
+                    output.println("Authentication failed.");
+                    output.flush();
+                }
             }
-        }
 
-        if(currentBorrower.getMessage() != null){
-            output.println(currentBorrower.getMessage());
+            if (currentBorrower.getMessage() != null) {
+                output.println(currentBorrower.getMessage());
+                output.flush();
+
+            }
+            chooseOperations(input, output);
+
         }
-        chooseOperations(input, output);
     }
 
     public boolean authenticate(String username, String password) {
@@ -66,7 +72,7 @@ public class LibrarySystem {
     public void chooseOperations(Scanner input, PrintWriter output) {
 
         int choice = -1;
-        while (choice != 4) {
+        while (choice != 3) {
             getOperations(output);
 
             if (input.hasNextInt()) {
@@ -267,12 +273,14 @@ public class LibrarySystem {
 //                borrowBooks(input, output);
     }
 
-    public void logout(Scanner input, PrintWriter output){
+    public boolean logout(Scanner input, PrintWriter output){
         output.println("Press Enter to confirm logout.");
         output.flush();
         input.nextLine();
         currentBorrower = null;
-
+        output.println("Logged out.");
+        output.flush();
+        return true;
     }
 
 

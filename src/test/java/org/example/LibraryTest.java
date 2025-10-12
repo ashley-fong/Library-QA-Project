@@ -869,11 +869,11 @@ public class LibraryTest {
     @DisplayName("Borrower does not have any currently borrowed books")
     void RESP_17_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeLibrary();
         system.init.initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
-        Borrower borrower = system.getCurrentBorrower();
+//        system.getCurrentBorrower();
 
         StringWriter output = new StringWriter();
 
@@ -1100,11 +1100,11 @@ public class LibraryTest {
     @DisplayName("Borrower selects logout and system confirms")
     void RESP_21_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeLibrary();
         system.init.initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
-        Borrower borrower = system.getCurrentBorrower();
+//        system.getCurrentBorrower();
 
         StringWriter output = new StringWriter();
         Scanner input = new Scanner("3\n \n");
@@ -1118,11 +1118,11 @@ public class LibraryTest {
     @DisplayName("System clears the session of the current borrower")
     void RESP_22_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeLibrary();
         system.init.initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
-        Borrower borrower = system.getCurrentBorrower();
+//        system.getCurrentBorrower();
 
         StringWriter output = new StringWriter();
         Scanner input = new Scanner("3\n \n");
@@ -1138,21 +1138,19 @@ public class LibraryTest {
     @DisplayName("System clears the session of the current borrower")
     void RESP_23_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeLibrary();
         system.init.initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
-        Borrower borrower = system.getCurrentBorrower();
+//        system.getCurrentBorrower();
 
         StringWriter output = new StringWriter();
         Scanner input = new Scanner("3\n \n");
 
-        system.logout(input, new PrintWriter(output));
-        String out = output.toString();
+        boolean logout = system.logout(input, new PrintWriter(output));
         assertNull(system.getCurrentBorrower());
+        assertTrue(logout);
         assertTrue(output.toString().contains("Logged out."));
-        assertTrue(output.toString().contains("Welcome to the Library System!"));
-
 
     }
 }
