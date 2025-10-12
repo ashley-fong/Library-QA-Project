@@ -28,10 +28,10 @@ public class LibrarySystem {
             output.flush();
             String password = input.nextLine();
 
-//            login = authenticate(username, password);
+            login = authenticate(username, password);
 
             // HARDCODED
-            login = authenticate("ashahlee", "password123");
+//            login = authenticate("ashahlee", "password123");
 
             if (!login){
                 output.println("Authentication failed.");
@@ -94,11 +94,7 @@ public class LibrarySystem {
                 break;
 
             case 3:
-                System.out.println("Hold book");
-                break;
-
-            case 4:
-                System.out.println("Logging out.");
+                output.println("Logging out.");
                 logout();
                 break;
 
@@ -113,12 +109,18 @@ public class LibrarySystem {
 
         for (int i = 0; i < init.getCatalogue().getCatalogueSize(); i++){
             Book b = init.getCatalogue().getBook(i);
+            String status = null;
+            if(b.getReserved() == borrower){
+                status = Book.Status.AVAILABLE.toString();
+            } else {
+                status = b.getStatus().toString();
+            }
 
-            System.out.println("Title: " + b.getTitle());
-            System.out.println("Author: " + b.getAuthor());
-            System.out.println("Status: " + b.getStatus());
-            System.out.println("Due Date: " + b.getDueDate());
-            System.out.println("\n");
+            output.println("Title: " + b.getTitle());
+            output.println("Author: " + b.getAuthor());
+            output.println("Status: " + status);
+            output.println("Due Date: " + b.getDueDate());
+            output.println("\n");
         }
     }
 
@@ -152,7 +154,7 @@ public class LibrarySystem {
         output.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
         output.flush();
 
-        if (currBook.getStatus() == Book.Status.AVAILABLE && (currBook.getReserved() == currentBorrower || currBook.getReserved() == null)) {
+        if ((currBook.getStatus() == Book.Status.AVAILABLE && currBook.getReserved() == null) || (currBook.getStatus() == Book.Status.ON_HOLD && currBook.getReserved() == currentBorrower)) {
             output.println("This book is available.");
             if (currentBorrower.getBorrowCount() >= 3) {
                 output.println("You are at the borrowing limit - you can place a hold");
@@ -168,6 +170,7 @@ public class LibrarySystem {
             currBook.setDueDate(LocalDate.now());
             currBook.setStatus(Book.Status.CHECKED_OUT);
             currentBorrower.addBooksBorrowed(currBook);
+            currBook.setReserved(null);
             output.println("Borrowing confirmed! " + title + " is due: " + currBook.getDueDate() + ".");
             output.println("You now have " + currentBorrower.getBorrowCount() + " book(s) currently borrowed.");
             output.println("Press Enter to acknowledge completion.");
@@ -257,6 +260,7 @@ public class LibrarySystem {
         input.nextLine();
         currentBorrower.addBookHold(book);
         book.holdQueue.add(currentBorrower);
+        book.setStatus(Book.Status.ON_HOLD);
         output.println("Hold confirmed! You are in the queue for " + book.getTitle() + ".");
         output.println("Press Enter to acknowledge completion.");
         output.flush();
