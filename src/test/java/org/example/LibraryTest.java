@@ -973,9 +973,9 @@ public class LibraryTest {
         StringWriter output = new StringWriter();
         Scanner input = new Scanner("Great Gatsby");
 
+        assertEquals(1, book1.holdQueue.size());
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
-        assertTrue(system.reserveBooks(book1));
 
     }
 
@@ -1029,7 +1029,7 @@ public class LibraryTest {
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
-        assertEquals("Great Gatsby by F. Scott FitzGerald is available for you to borrow.", borrower.getMessage());
+        assertEquals("Great Gatsby by F. Scott FitzGerald is available for you to borrow.", b2.getMessage());
 
     }
 

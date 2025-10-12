@@ -37,6 +37,10 @@ public class LibrarySystem {
                 output.println("Authentication failed.");
             }
         }
+
+        if(currentBorrower.getMessage() != null){
+            output.println(currentBorrower.getMessage());
+        }
         chooseOperations(input, output);
     }
 
@@ -148,7 +152,7 @@ public class LibrarySystem {
         output.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
         output.flush();
 
-        if (currBook.getStatus() == Book.Status.AVAILABLE) {
+        if (currBook.getStatus() == Book.Status.AVAILABLE && (currBook.getReserved() == currentBorrower || currBook.getReserved() == null)) {
             output.println("This book is available.");
             if (currentBorrower.getBorrowCount() >= 3) {
                 output.println("You are at the borrowing limit - you can place a hold");
@@ -225,7 +229,7 @@ public class LibrarySystem {
 
         output.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
         output.flush();
-        currBook.setStatus(Book.Status.AVAILABLE);
+        reserveBooks(currBook);
         currentBorrower.getBooksBorrowed().remove(currBook);
         currBook.setDueDate(null);
         return true;
@@ -233,10 +237,15 @@ public class LibrarySystem {
 
     public boolean reserveBooks(Book book){
         if(book.holdQueue.isEmpty()){
+            book.setStatus(Book.Status.AVAILABLE);
             return false;
-        } else {
-            return true;
         }
+
+        book.setStatus(Book.Status.ON_HOLD);
+        Borrower reserved = book.holdQueue.poll();
+        book.setReserved(reserved);
+        reserved.setMessage(book.getTitle() + " by " + book.getAuthor() + " is available for you to borrow.");
+        return true;
     }
 
     public void holdBooks(Book book, Scanner input, PrintWriter output) {
