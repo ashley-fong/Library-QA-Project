@@ -408,7 +408,7 @@ public class LibraryTest {
         book4.setStatus(Book.Status.ON_HOLD);
         book4.setDueDate(LocalDate.now());
 
-        Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
+        Scanner title = new Scanner("Hunger Games\n \n \n 3\n");
         assertEquals(Book.Status.AVAILABLE, book2.getStatus());
 
         system.borrowBooks(title, new PrintWriter(System.out));
@@ -577,7 +577,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
+        Scanner title = new Scanner("Hunger Games\n \n \n 3\n");
         system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(output.toString().contains("You are at the borrowing limit - you can place a hold"));
@@ -646,7 +646,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
+        Scanner title = new Scanner("Hunger Games\n \n \n 3\n");
         system.borrowBooks(title, new PrintWriter(output));
 
         assertEquals(3, borrower.getBorrowCount());
@@ -682,7 +682,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
+        Scanner title = new Scanner("Hunger Games\n \n \n 3\n");
         system.borrowBooks(title, new PrintWriter(output));
 
         assertEquals(3, borrower.getBorrowCount());
@@ -708,7 +708,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
+        Scanner title = new Scanner("Hunger Games\n \n \n 3\n");
         system.borrowBooks(title, new PrintWriter(output));
 
         LocalDate due = LocalDate.now().plusDays(14);
@@ -737,7 +737,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
+        Scanner title = new Scanner("Hunger Games\n \n \n 3\n");
         system.borrowBooks(title, new PrintWriter(output));
         LocalDate due = LocalDate.now().plusDays(14);
 
@@ -767,7 +767,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
+        Scanner title = new Scanner("Hunger Games\n \n \n 3\n");
         system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(output.toString().contains("You are eligible"));
@@ -796,7 +796,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
+        Scanner title = new Scanner("Hunger Games\n \n \n 3\n");
         system.borrowBooks(title, new PrintWriter(output));
 
         LocalDate due = LocalDate.now().plusDays(14);
@@ -827,7 +827,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
+        Scanner title = new Scanner("Hunger Games\n \n \n 3\n");
         system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(output.toString().contains("You are eligible"));
@@ -900,7 +900,7 @@ public class LibraryTest {
         book1.setDueDate(LocalDate.now());
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
+        Scanner input = new Scanner("Great Gatsby\n \n 3\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -923,7 +923,7 @@ public class LibraryTest {
         book1.setDueDate(LocalDate.now());
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
+        Scanner input = new Scanner("Great Gatsby\n \n 3\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -974,7 +974,7 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
+        Scanner input = new Scanner("Great Gatsby\n \n 3\n");
 
         assertEquals(1, book1.holdQueue.size());
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
@@ -1001,7 +1001,7 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
+        Scanner input = new Scanner("Great Gatsby\n \n 3\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -1028,7 +1028,7 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
+        Scanner input = new Scanner("Great Gatsby\n \n 3\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -1055,7 +1055,7 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
+        Scanner input = new Scanner("Great Gatsby\n \n 3\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -1063,7 +1063,6 @@ public class LibraryTest {
         assertTrue(output.toString().contains("Press Enter to acknowledge completion."));
 
     }
-
 
     @Test
     @DisplayName("System returns to operations after return")
@@ -1084,7 +1083,7 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
+        Scanner input = new Scanner("Great Gatsby\n \n 3\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Return confirmed!"));
@@ -1096,5 +1095,24 @@ public class LibraryTest {
         assertTrue(out.contains("Return book"));
         assertTrue(out.contains("Hold book"));
         assertTrue(out.contains("Logout"));
+    }
+
+    @Test
+    @DisplayName("Borrower selects logout and system confirms")
+    void RESP_21_test_01() {
+        LibrarySystem system = new LibrarySystem();
+        Catalogue catalogue = system.init.initializeLibrary();
+        system.init.initializeAccounts();
+
+        system.authenticate("ashahlee", "password123");
+        Borrower borrower = system.getCurrentBorrower();
+
+        StringWriter output = new StringWriter();
+        Scanner input = new Scanner("3\n");
+
+        system.getOperations(new PrintWriter(output));
+
+        String out = output.toString();
+        assertTrue(out.contains("Press Enter to confirm logout."));
     }
 }
