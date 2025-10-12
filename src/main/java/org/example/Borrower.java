@@ -27,6 +27,10 @@ public class Borrower {
         return booksBorrowed.size();
     }
 
+    public ArrayList<Book> getBooksBorrowed() {
+        return booksBorrowed;
+    }
+
     public void addBooksBorrowed(Book book){
         booksBorrowed.add(book);
     }

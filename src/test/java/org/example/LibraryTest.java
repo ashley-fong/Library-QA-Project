@@ -711,7 +711,7 @@ public class LibraryTest {
         Scanner title = new Scanner("Hunger Games\n \n \n 4\n");
         system.borrowBooks(title, new PrintWriter(output));
 
-        LocalDate due = LocalDate.of(2025, 10, 25);
+        LocalDate due = LocalDate.now().plusDays(14);
 
         assertTrue(output.toString().contains("You are eligible"));
         assertTrue(output.toString().contains("book is available"));
@@ -857,7 +857,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        assertTrue(system.returnBooks());
+        assertTrue(system.returnBooks(new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
     }
 
@@ -873,7 +873,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        assertFalse(system.returnBooks());
+        assertFalse(system.returnBooks(new PrintWriter(output)));
         assertTrue(output.toString().contains("no books currently borrowed"));
 
     }

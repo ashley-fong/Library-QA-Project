@@ -86,7 +86,7 @@ public class LibrarySystem {
                 break;
 
             case 2:
-                System.out.println("Return book");
+                returnBooks(output);
                 break;
 
             case 3:
@@ -190,12 +190,18 @@ public class LibrarySystem {
         }
     }
 
-    public boolean returnBooks() {
-        if (currentBorrower.getBorrowCount() > 0) {
-            return true;
-        } else {
+    public boolean returnBooks(PrintWriter output) {
+        if (currentBorrower.getBorrowCount() <= 0) {
+            output.println("You have no books currently borrowed.");
+            output.flush();
             return false;
         }
+
+        output.println("Currently Borrowed Books: ");
+        for (Book b : currentBorrower.getBooksBorrowed()){
+            output.println(b.getTitle() + " by " + b.getAuthor() + ". Due Date: " + b.getDueDate());
+        }
+        return true;
     }
 
     public void holdBooks(Book book, Scanner input, PrintWriter output) {
