@@ -173,7 +173,6 @@ public class LibrarySystem {
             output.println("Press Enter to acknowledge completion.");
             output.flush();
             input.nextLine();
-            chooseOperations(input, output);
 
         } else {
             if (currentBorrower.hasHold(currBook)){
@@ -186,11 +185,11 @@ public class LibrarySystem {
                 output.flush();
 //                borrowBooks(input, output);
 
+            } else {
+                output.println("This book is unavailable - you can place a hold");
+                output.flush();
+                holdBooks(currBook, input, output);
             }
-            output.println("This book is unavailable - you can place a hold");
-            output.flush();
-            holdBooks(currBook, input, output);
-            //hold func
         }
     }
 
@@ -232,6 +231,10 @@ public class LibrarySystem {
         reserveBooks(currBook);
         currentBorrower.getBooksBorrowed().remove(currBook);
         currBook.setDueDate(null);
+        output.println("Return confirmed!");
+        output.println("Press Enter to acknowledge completion.");
+        output.flush();
+        input.nextLine();
         return true;
     }
 

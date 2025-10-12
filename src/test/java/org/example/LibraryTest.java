@@ -834,10 +834,13 @@ public class LibraryTest {
         assertTrue(output.toString().contains("book is available"));
         assertTrue(output.toString().contains("Borrowing confirmed"));
 
-        assertTrue(output.toString().contains("Borrow book"));
-        assertTrue(output.toString().contains("Return book"));
-        assertTrue(output.toString().contains("Hold book"));
-        assertTrue(output.toString().contains("Logout"));
+        system.getOperations(new PrintWriter(output));
+
+        String out = output.toString();
+        assertTrue(out.contains("Borrow book"));
+        assertTrue(out.contains("Return book"));
+        assertTrue(out.contains("Hold book"));
+        assertTrue(out.contains("Logout"));
     }
 
     @Test
@@ -897,7 +900,7 @@ public class LibraryTest {
         book1.setDueDate(LocalDate.now());
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby");
+        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -920,7 +923,7 @@ public class LibraryTest {
         book1.setDueDate(LocalDate.now());
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby");
+        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -971,7 +974,7 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby");
+        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
 
         assertEquals(1, book1.holdQueue.size());
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
@@ -998,7 +1001,7 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby");
+        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -1025,7 +1028,7 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby");
+        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -1052,7 +1055,7 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby");
+        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Great Gatsby"));
@@ -1081,14 +1084,17 @@ public class LibraryTest {
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
-        Scanner input = new Scanner("Great Gatsby");
+        Scanner input = new Scanner("Great Gatsby\n \n 4\n");
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Return confirmed!"));
+        system.getOperations(new PrintWriter(output));
 
-        assertTrue(output.toString().contains("Borrow book"));
-        assertTrue(output.toString().contains("Return book"));
-        assertTrue(output.toString().contains("Hold book"));
-        assertTrue(output.toString().contains("Logout"));
+        String out = output.toString();
+        assertTrue(out.contains("Return confirmed!"));
+        assertTrue(out.contains("Borrow book"));
+        assertTrue(out.contains("Return book"));
+        assertTrue(out.contains("Hold book"));
+        assertTrue(out.contains("Logout"));
     }
 }
