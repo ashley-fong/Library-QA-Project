@@ -43,8 +43,12 @@ public class Book {
         return dueDate;
     }
 
-    public void setDueDate(LocalDate date){
-        this.dueDate = date.plusDays(14);
+    public void setDueDate(LocalDate date) {
+        if (date == null) {
+            this.dueDate = null;
+        } else {
+            this.dueDate = date.plusDays(14);
+        }
     }
 
     public boolean inHoldQueue(Borrower borrower) {

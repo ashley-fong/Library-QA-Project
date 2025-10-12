@@ -203,10 +203,31 @@ public class LibrarySystem {
             output.flush();
         }
 
-        String title = input.nextLine();
-        output.println("You have selected: " + title);
+        output.println("Enter an available title to return: ");
         output.flush();
 
+        String title = input.nextLine();
+
+        Book currBook = null;
+
+        for (int i = 0; i < currentBorrower.getBorrowCount(); i++) {
+            if (currentBorrower.getBooksBorrowed().get(i).getTitle().equals(title)) {
+                currBook = currentBorrower.getBooksBorrowed().get(i);
+                break;
+            }
+        }
+
+        if (currBook == null) {
+            output.println("Book with this title is not currently borrowed.");
+            output.flush();
+            return true;
+        }
+
+        output.println("You have selected: " + currBook.getTitle() + " by " + currBook.getAuthor());
+        output.flush();
+        currBook.setStatus(Book.Status.AVAILABLE);
+        currentBorrower.getBooksBorrowed().remove(currBook);
+        currBook.setDueDate(null);
         return true;
     }
 
