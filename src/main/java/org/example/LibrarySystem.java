@@ -58,9 +58,8 @@ public class LibrarySystem {
         output.println("\nMENU: ");
         output.println("1. Borrow book");
         output.println("2. Return book");
-        output.println("3. Hold book");
-        output.println("4. Logout");
-        output.print("Select an option: ");
+        output.println("3. Logout");
+        output.println("Select an option: ");
         output.flush();
     }
 
@@ -95,7 +94,7 @@ public class LibrarySystem {
 
             case 3:
                 output.println("Logging out.");
-                logout();
+                logout(input, output);
                 break;
 
             default:
@@ -268,7 +267,10 @@ public class LibrarySystem {
 //                borrowBooks(input, output);
     }
 
-    public void logout(){
+    public void logout(Scanner input, PrintWriter output){
+        output.println("Press Enter to confirm logout.");
+        output.flush();
+        input.nextLine();
         currentBorrower = null;
     }
 
