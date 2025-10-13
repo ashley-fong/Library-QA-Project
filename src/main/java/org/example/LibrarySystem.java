@@ -13,8 +13,8 @@ public class LibrarySystem {
     }
 
     public void welcome(Scanner input, PrintWriter output){
-
-        while (true) {
+        boolean running = true;
+        while (running) {
             boolean login = false;
             output.println("Welcome to the Library System!");
             output.flush();
@@ -22,15 +22,14 @@ public class LibrarySystem {
             while (!login) {
                 output.print("Enter username: ");
                 output.flush();
+                if (!input.hasNextLine()) return;
                 String username = input.nextLine();
                 output.print("Enter password: ");
                 output.flush();
+                if (!input.hasNextLine()) return;
                 String password = input.nextLine();
 
                 login = authenticate(username, password);
-
-                // HARDCODED
-//            login = authenticate("ashahlee", "password123");
 
                 if (!login) {
                     output.println("Authentication failed.");
@@ -44,7 +43,7 @@ public class LibrarySystem {
 
             }
             chooseOperations(input, output);
-
+            running = false;
         }
     }
 
