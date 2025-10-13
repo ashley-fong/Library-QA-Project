@@ -265,9 +265,10 @@ public class LibraryTest {
 
         system.authenticate("ashahlee", "password123");
 
+        Scanner input = new Scanner("3\n \n");
         StringWriter output = new StringWriter();
 
-        system.getOperations(new PrintWriter(output));
+        system.chooseOperations(input, new PrintWriter(output));
         output.flush();
 
         assertTrue(output.toString().contains("Borrow book"));
@@ -835,7 +836,9 @@ public class LibraryTest {
         assertTrue(output.toString().contains("book is available"));
         assertTrue(output.toString().contains("Borrowing confirmed"));
 
-        system.getOperations(new PrintWriter(output));
+        Scanner input = new Scanner("3\n \n");
+
+        system.chooseOperations(input, new PrintWriter(output));
 
         String out = output.toString();
         assertTrue(out.contains("Borrow book"));
@@ -1087,8 +1090,9 @@ public class LibraryTest {
 
         assertTrue(system.returnBooks(input, new PrintWriter(output)));
         assertTrue(output.toString().contains("Return confirmed!"));
-        system.getOperations(new PrintWriter(output));
 
+        Scanner input1 = new Scanner("3\n \n");
+        system.chooseOperations(input1, new PrintWriter(output));
         String out = output.toString();
         assertTrue(out.contains("Return confirmed!"));
         assertTrue(out.contains("Borrow book"));
@@ -1132,7 +1136,6 @@ public class LibraryTest {
         assertTrue(out.contains("Press Enter to confirm logout."));
         assertNull(system.getCurrentBorrower());
     }
-
 
     @Test
     @DisplayName("System clears the session of the current borrower")

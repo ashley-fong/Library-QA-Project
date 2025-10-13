@@ -6,15 +6,13 @@ import java.util.Scanner;
 
 public class LibrarySystem {
     Initializations init = new Initializations();
-    Scanner input = new Scanner(System.in);
-    PrintWriter output = new PrintWriter(System.out);
     Borrower currentBorrower;
 
     public Borrower getCurrentBorrower(){
         return currentBorrower;
     }
 
-    public void welcome(){
+    public void welcome(Scanner input, PrintWriter output){
 
         while (true) {
             boolean login = false;
@@ -60,61 +58,56 @@ public class LibrarySystem {
         return false;
     }
 
-    public void getOperations(PrintWriter output) {
-        output.println("\nMENU: ");
-        output.println("1. Borrow book");
-        output.println("2. Return book");
-        output.println("3. Logout");
-        output.println("Select an option: ");
-        output.flush();
-    }
+//    public void getOperations(PrintWriter output) {
+//        output.println("\nMENU: ");
+//        output.println("1. Borrow book");
+//        output.println("2. Return book");
+//        output.println("3. Logout");
+//        output.println("Select an option: ");
+//        output.flush();
+//    }
 
     public void chooseOperations(Scanner input, PrintWriter output) {
+        boolean running = true;
+        while (running) {
+            output.println("\nMENU: ");
+            output.println("1. Borrow book");
+            output.println("2. Return book");
+            output.println("3. Logout");
+            output.println("Select an option: ");
+            output.flush();
 
-        int choice = -1;
-        while (choice != 3) {
-            getOperations(output);
+            String choice = input.nextLine();
+            switch (choice) {
+                case "1":
+                    displayCatalogue(currentBorrower, output);
+                    borrowBooks(input, output);
+                    break;
 
-            if (input.hasNextInt()) {
-                choice = input.nextInt();
-                input.nextLine();
-                handleOperations(choice);
-            } else {
-                output.println("Invalid input. Enter a number.");
-                output.flush();
-                input.nextLine();
+                case "2":
+                    returnBooks(input, output);
+                    break;
+
+                case "3":
+                    output.println("Logging out.");
+                    output.flush();
+                    running = false;
+                    logout(input, output);
+                    break;
+
+                default:
+                    output.println("Invalid option. Try again.");
+                    break;
             }
         }
     }
 
-    public void handleOperations(int choice) {
-        switch (choice) {
-            case 1:
-                displayCatalogue(currentBorrower);
-                borrowBooks(input, output);
-                break;
-
-            case 2:
-                returnBooks(input, output);
-                break;
-
-            case 3:
-                output.println("Logging out.");
-                logout(input, output);
-                break;
-
-            default:
-                output.println("Invalid option. Try again.");
-                break;
-        }
-    }
-
-    public void displayCatalogue(Borrower borrower) {
+    public void displayCatalogue(Borrower borrower, PrintWriter output) {
         output.println("Library Catalogue:");
 
         for (int i = 0; i < init.getCatalogue().getCatalogueSize(); i++){
             Book b = init.getCatalogue().getBook(i);
-            String status = null;
+            String status;
             if(b.getReserved() == borrower){
                 status = Book.Status.AVAILABLE.toString();
             } else {
