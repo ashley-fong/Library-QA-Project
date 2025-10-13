@@ -475,7 +475,7 @@ public class LibraryTest {
 
         StringWriter output = new StringWriter();
 
-        Scanner title = new Scanner("The Maze Runner\n \n \n");
+        Scanner title = new Scanner("The Maze Runner\n \n \n 3\n\n");
         system.borrowBooks(title, new PrintWriter(output));
 
         assertTrue(output.toString().contains("This book is unavailable - you can place a hold"));

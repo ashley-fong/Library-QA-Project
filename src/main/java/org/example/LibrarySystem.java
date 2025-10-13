@@ -263,7 +263,7 @@ public class LibrarySystem {
         output.println("Press Enter to acknowledge completion.");
         output.flush();
         input.nextLine();
-//                borrowBooks(input, output);
+        borrowBooks(input, output);
     }
 
     public boolean logout(Scanner input, PrintWriter output){
