@@ -93,12 +93,11 @@ public class LibraryTest {
     void RESP_03_test_03() {
         LibrarySystem system = new LibrarySystem();
 
-        boolean result = system.authenticate("ashahlee", "password");
+        Scanner input = new Scanner("ashahlee\npassword\n");
+        StringWriter output = new StringWriter();
+        system.welcome(input, new PrintWriter(output));
 
-        if (!result) {
-            String message = "Authentication failed. Try again.";
-            assertEquals("Authentication failed. Try again.", message);
-        }
+        assertTrue(output.toString().contains("Authentication failed. Please try again."));
     }
 
     @Test

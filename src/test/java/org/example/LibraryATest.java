@@ -7,6 +7,7 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.Scanner;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LibraryATest {
@@ -62,5 +63,33 @@ public class LibraryATest {
         assertTrue(output4.toString().contains("Logged out."));
         output4.flush();
 
+    }
+
+    @Test
+    @DisplayName("Initialization and Authentication with Error Handling")
+    void A_TEST_02() {
+        LibrarySystem system = new LibrarySystem();
+        system.init.initializeLibrary();
+        system.init.initializeAccounts();
+        assertEquals(20, system.init.getCatalogue().getCatalogueSize());
+        assertEquals(3, system.init.getAccountSize());
+
+        Scanner input1 = new Scanner("ashahlee\npassword123\n3\n\n");
+        StringWriter output1 = new StringWriter();
+        system.welcome(input1, new PrintWriter(output1, true));
+        assertTrue(output1.toString().contains("Welcome"));
+        assertTrue(output1.toString().contains("MENU:"));
+        assertTrue(output1.toString().contains("Borrow book"));
+        assertTrue(output1.toString().contains("Return book"));
+        assertTrue(output1.toString().contains("Logout"));
+        assertTrue(output1.toString().contains("Logged out."));
+        output1.flush();
+
+        Scanner input2 = new Scanner("rgilmor\nstarhollow\n");
+        StringWriter output2 = new StringWriter();
+        system.welcome(input2, new PrintWriter(output2, true));
+        assertTrue(output2.toString().contains("Welcome"));
+        assertTrue(output2.toString().contains("Authentication failed. Please try again.\nEnter username:"));
+        output2.flush();
     }
 }

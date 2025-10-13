@@ -32,7 +32,7 @@ public class LibrarySystem {
                 login = authenticate(username, password);
 
                 if (!login) {
-                    output.println("Authentication failed.");
+                    output.println("Authentication failed. Please try again.");
                     output.flush();
                 }
             }
