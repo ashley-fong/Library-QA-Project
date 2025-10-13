@@ -80,7 +80,6 @@ public class LibrarySystem {
             String choice = input.nextLine();
             switch (choice) {
                 case "1":
-                    displayCatalogue(currentBorrower, output);
                     borrowBooks(input, output);
                     break;
 
@@ -123,6 +122,8 @@ public class LibrarySystem {
     }
 
     public void borrowBooks(Scanner input, PrintWriter output) {
+
+        displayCatalogue(currentBorrower, output);
 
         output.println("Enter an available title to borrow: ");
         output.flush();
@@ -179,12 +180,12 @@ public class LibrarySystem {
             if (currentBorrower.hasHold(currBook)){
                 output.println("You already have a hold on this book");
                 output.flush();
-//                borrowBooks(input, output);
+                borrowBooks(input, output);
 
             } else if (currentBorrower.hasBorrowed(currBook)){
                 output.println("You already have this book checked out");
                 output.flush();
-//                borrowBooks(input, output);
+                borrowBooks(input, output);
 
             } else {
                 output.println("This book is unavailable - you can place a hold");
