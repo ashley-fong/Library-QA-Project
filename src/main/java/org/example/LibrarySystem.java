@@ -43,7 +43,6 @@ public class LibrarySystem {
 
             }
             chooseOperations(input, output);
-            running = false;
         }
     }
 
@@ -56,15 +55,6 @@ public class LibrarySystem {
         }
         return false;
     }
-
-//    public void getOperations(PrintWriter output) {
-//        output.println("\nMENU: ");
-//        output.println("1. Borrow book");
-//        output.println("2. Return book");
-//        output.println("3. Logout");
-//        output.println("Select an option: ");
-//        output.flush();
-//    }
 
     public void chooseOperations(Scanner input, PrintWriter output) {
         boolean running = true;
@@ -87,8 +77,6 @@ public class LibrarySystem {
                     break;
 
                 case "3":
-                    output.println("Logging out.");
-                    output.flush();
                     running = false;
                     logout(input, output);
                     break;
@@ -239,17 +227,16 @@ public class LibrarySystem {
         return true;
     }
 
-    public boolean reserveBooks(Book book){
+    public void reserveBooks(Book book){
         if(book.holdQueue.isEmpty()){
             book.setStatus(Book.Status.AVAILABLE);
-            return false;
+            return;
         }
 
         book.setStatus(Book.Status.ON_HOLD);
         Borrower reserved = book.holdQueue.poll();
         book.setReserved(reserved);
         reserved.setMessage(book.getTitle() + " by " + book.getAuthor() + " is available for you to borrow.");
-        return true;
     }
 
     public void holdBooks(Book book, Scanner input, PrintWriter output) {

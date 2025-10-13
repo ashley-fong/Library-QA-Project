@@ -1144,7 +1144,6 @@ public class LibraryTest {
         system.init.initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
-//        system.getCurrentBorrower();
 
         StringWriter output = new StringWriter();
         Scanner input = new Scanner("3\n \n");
