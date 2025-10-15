@@ -124,22 +124,28 @@ public class LibraryATest {
         assertEquals(20, system.init.getCatalogue().getCatalogueSize());
         assertEquals(3, system.init.getAccountSize());
 
-        Scanner input1 = new Scanner("ashahlee\npassword123\n3\n\n");
-        StringWriter output1 = new StringWriter();
-        system.welcome(input1, new PrintWriter(output1, true));
-        assertTrue(output1.toString().contains("Welcome"));
-        assertTrue(output1.toString().contains("MENU:"));
-        assertTrue(output1.toString().contains("Borrow book"));
-        assertTrue(output1.toString().contains("Return book"));
-        assertTrue(output1.toString().contains("Logout"));
-        assertTrue(output1.toString().contains("Logged out."));
-        output1.flush();
+        Scanner u1input1 = new Scanner("ashahlee\npassword123\n");
+        StringWriter u1output1 = new StringWriter();
+        system.welcome(u1input1, new PrintWriter(u1output1, true));
+        assertNotNull(system.getCurrentBorrower());
 
-        Scanner input2 = new Scanner("rgilmor\nstarhollow\n");
+        Scanner u1input2 = new Scanner("\n");
+        StringWriter u1output2 = new StringWriter();
+        system.chooseOperations(u1input2, new PrintWriter(u1output2));
+        assertTrue(u1output2.toString().contains("MENU: \n1. Borrow book\n2. Return book\n3. Logout"));
+
+        Scanner u1input3 = new Scanner("3\n\n");
+        StringWriter u1output3 = new StringWriter();
+        system.logout(u1input3, new PrintWriter(u1output3));
+        assertTrue(u1output3.toString().contains("Logged out."));
+        assertNull(system.getCurrentBorrower());
+
+        Scanner input2 = new Scanner("rgilmor\nstarhollow\n\n\n");
         StringWriter output2 = new StringWriter();
-        system.welcome(input2, new PrintWriter(output2, true));
-        assertTrue(output2.toString().contains("Welcome"));
+        boolean result = system.welcome(input2, new PrintWriter(output2, true));
+        assertFalse(result);
+        assertTrue(output2.toString().contains("Welcome to the Library System"));
         assertTrue(output2.toString().contains("Authentication failed. Please try again.\nEnter username:"));
-        output2.flush();
+
     }
 }
