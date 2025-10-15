@@ -92,8 +92,9 @@ public class LibraryTest {
     @DisplayName("Invalid login returns authentication error")
     void RESP_03_test_03() {
         LibrarySystem system = new LibrarySystem();
+        system.init.initializeAccounts();
 
-        Scanner input = new Scanner("ashahlee\npassword\n");
+        Scanner input = new Scanner("ashahlee\npassword\nashahlee\npassword123");
         StringWriter output = new StringWriter();
         system.welcome(input, new PrintWriter(output));
 
@@ -410,9 +411,10 @@ public class LibraryTest {
         book4.setDueDate(LocalDate.now());
 
         Scanner title = new Scanner("Hunger Games\n \n \n 3\n \n");
+        StringWriter output = new StringWriter();
         assertEquals(Book.Status.AVAILABLE, book2.getStatus());
 
-        system.borrowBooks(title, new PrintWriter(System.out));
+        system.borrowBooks(title, new PrintWriter(output));
 
     }
 
@@ -440,9 +442,10 @@ public class LibraryTest {
         book4.setDueDate(LocalDate.now());
 
         Scanner title = new Scanner("The Maze Runner\n \n \n");
+        StringWriter output = new StringWriter();
         assertEquals(Book.Status.CHECKED_OUT, book3.getStatus());
 
-        system.borrowBooks(title, new PrintWriter(System.out));
+        system.borrowBooks(title, new PrintWriter(output));
 
     }
 
@@ -1137,7 +1140,7 @@ public class LibraryTest {
     }
 
     @Test
-    @DisplayName("System clears the session of the current borrower")
+    @DisplayName("System returns to user authentication")
     void RESP_23_test_01() {
         LibrarySystem system = new LibrarySystem();
         system.init.initializeLibrary();
@@ -1152,6 +1155,10 @@ public class LibraryTest {
         assertNull(system.getCurrentBorrower());
         assertTrue(logout);
         assertTrue(output.toString().contains("Logged out."));
+
+        StringWriter output2 = new StringWriter();
+        system.welcome(new Scanner("ashahlee\npassword123"), new PrintWriter(output2));
+        assertTrue(output2.toString().contains("Welcome to the Library System!\nEnter username:"));
 
     }
 }
