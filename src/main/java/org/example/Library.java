@@ -1,7 +1,6 @@
 package org.example;
 
 import java.io.PrintWriter;
-import java.util.ArrayList;
 import java.util.Scanner;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
@@ -9,11 +8,42 @@ import java.util.Scanner;
 public class Library {
     public static void main(String[] args) {
 
+        Scanner input = new Scanner(System.in);
+        PrintWriter output = new PrintWriter(System.out);
+
         LibrarySystem system = new LibrarySystem();
         system.init.initializeLibrary();
         system.init.initializeAccounts();
-        system.welcome(new Scanner(System.in), new PrintWriter(System.out));
 
+        boolean running = true;
+        while (running) {
+            boolean authenticated = system.welcome(input, output);
+
+            while (authenticated) {
+                if (system.getCurrentBorrower() != null) {
+                    if (system.getCurrentBorrower().getMessage() != null) {
+                        output.println(system.getCurrentBorrower().getMessage());
+                        output.flush();
+                    }
+
+                    int choice = system.chooseOperations(input, output);
+
+                    switch (choice) {
+                        case 1:
+                            system.borrowBooks(input, output);
+                            break;
+
+                        case 2:
+                            system.returnBooks(input, output);
+                            break;
+
+                        case 3:
+                            authenticated = false;
+                            system.logout(input, output);
+                            break;
+                    }
+                }
+            }
+        }
     }
-
 }

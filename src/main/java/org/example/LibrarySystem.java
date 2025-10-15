@@ -12,38 +12,29 @@ public class LibrarySystem {
         return currentBorrower;
     }
 
-    public void welcome(Scanner input, PrintWriter output){
-        boolean running = true;
-        while (running) {
-            boolean login = false;
-            output.println("Welcome to the Library System!");
+    public boolean welcome(Scanner input, PrintWriter output){
+        boolean login = false;
+        output.println("Welcome to the Library System!");
+        output.flush();
+
+        while (!login) {
+            output.print("Enter username: ");
             output.flush();
+            if (!input.hasNextLine()) return false;
+            String username = input.nextLine();
+            output.print("Enter password: ");
+            output.flush();
+            if (!input.hasNextLine()) return false;
+            String password = input.nextLine();
 
-            while (!login) {
-                output.print("Enter username: ");
+            login = authenticate(username, password);
+
+            if (!login) {
+                output.println("Authentication failed. Please try again.");
                 output.flush();
-                if (!input.hasNextLine()) return;
-                String username = input.nextLine();
-                output.print("Enter password: ");
-                output.flush();
-                if (!input.hasNextLine()) return;
-                String password = input.nextLine();
-
-                login = authenticate(username, password);
-
-                if (!login) {
-                    output.println("Authentication failed. Please try again.");
-                    output.flush();
-                }
             }
-
-            if (currentBorrower.getMessage() != null) {
-                output.println(currentBorrower.getMessage());
-                output.flush();
-
-            }
-            chooseOperations(input, output);
         }
+        return login;
     }
 
     public boolean authenticate(String username, String password) {
@@ -56,9 +47,7 @@ public class LibrarySystem {
         return false;
     }
 
-    public void chooseOperations(Scanner input, PrintWriter output) {
-        boolean running = true;
-        while (running) {
+    public int chooseOperations(Scanner input, PrintWriter output) {
             output.println("\nMENU: ");
             output.println("1. Borrow book");
             output.println("2. Return book");
@@ -69,23 +58,18 @@ public class LibrarySystem {
             String choice = input.nextLine();
             switch (choice) {
                 case "1":
-                    borrowBooks(input, output);
-                    break;
+                    return 1;
 
                 case "2":
-                    returnBooks(input, output);
-                    break;
+                    return 2;
 
                 case "3":
-                    running = false;
-                    logout(input, output);
-                    break;
+                    return 3;
 
                 default:
                     output.println("Invalid option. Try again.");
-                    break;
+                    return -1;
             }
-        }
     }
 
     public void displayCatalogue(Borrower borrower, PrintWriter output) {
