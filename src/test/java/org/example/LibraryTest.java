@@ -654,7 +654,7 @@ public class LibraryTest {
         system.borrowBooks(title, new PrintWriter(output));
 
         assertEquals(3, borrower.getBorrowCount());
-        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("currently borrowed"));
         assertTrue(output.toString().contains("book is available"));
 
     }
@@ -717,7 +717,7 @@ public class LibraryTest {
 
         LocalDate due = LocalDate.now().plusDays(14);
 
-        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("currently borrowed"));
         assertTrue(output.toString().contains("book is available"));
         assertEquals(due, book2.getDueDate());
     }
@@ -745,7 +745,7 @@ public class LibraryTest {
         system.borrowBooks(title, new PrintWriter(output));
         LocalDate due = LocalDate.now().plusDays(14);
 
-        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("currently borrowed"));
         assertTrue(output.toString().contains("book is available"));
         assertEquals(Book.Status.CHECKED_OUT, book2.getStatus());
         assertEquals(due, book2.getDueDate());
@@ -774,7 +774,7 @@ public class LibraryTest {
         Scanner title = new Scanner("Hunger Games\n \n \n 3\n \n");
         system.borrowBooks(title, new PrintWriter(output));
 
-        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("currently borrowed"));
         assertTrue(output.toString().contains("book is available"));
         assertEquals(2, borrower.getBorrowCount());
         assertTrue(borrower.hasBorrowed(book2));
@@ -805,7 +805,7 @@ public class LibraryTest {
 
         LocalDate due = LocalDate.now().plusDays(14);
 
-        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("currently borrowed"));
         assertTrue(output.toString().contains("book is available"));
         assertTrue(output.toString().contains("Borrowing confirmed"));
         assertTrue(output.toString().contains(due.toString()));
@@ -834,7 +834,7 @@ public class LibraryTest {
         Scanner title = new Scanner("Hunger Games\n \n \n 3\n \n");
         system.borrowBooks(title, new PrintWriter(output));
 
-        assertTrue(output.toString().contains("You are eligible"));
+        assertTrue(output.toString().contains("currently borrowed"));
         assertTrue(output.toString().contains("book is available"));
         assertTrue(output.toString().contains("Borrowing confirmed"));
 

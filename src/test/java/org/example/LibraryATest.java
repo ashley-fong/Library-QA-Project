@@ -35,7 +35,7 @@ public class LibraryATest {
         assertTrue(u1output3.toString().contains("Library Catalogue:"));
         assertTrue(u1output3.toString().contains("You have selected: Great Gatsby"));
         assertTrue(u1output3.toString().contains("This book is available."));
-        assertTrue(u1output3.toString().contains("You are eligible to borrow"));
+        assertTrue(u1output3.toString().contains("Enter to confirm you would like to borrow"));
         assertTrue(u1output3.toString().contains("Borrowing confirmed!"));
 
         Scanner u1input4 = new Scanner("3\n\n");
