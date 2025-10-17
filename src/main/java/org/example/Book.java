@@ -52,10 +52,6 @@ public class Book {
         }
     }
 
-    public boolean inHoldQueue(Borrower borrower) {
-        return holdQueue.contains(borrower);
-    }
-
     public Borrower getReserved() {
         return reserved;
     }

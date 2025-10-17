@@ -96,13 +96,9 @@ public class LibrarySystem {
 
         displayCatalogue(currentBorrower, output);
 
+        output.println(currentBorrower.getBorrowCount() + " book(s) currently borrowed.");
         output.println("Enter an available title to borrow: ");
         output.flush();
-
-        if (!input.hasNextLine()) {
-            output.println("Please enter a title.");
-            output.flush();
-        }
 
         String title = input.nextLine();
 
@@ -133,7 +129,6 @@ public class LibrarySystem {
                 return;
 
             }
-            output.println("You are eligible to borrow (" + currentBorrower.getBorrowCount() + " book(s) currently borrowed).");
             output.println("Press Enter to confirm you would like to borrow " + title +".");
             output.flush();
             input.nextLine();
@@ -141,6 +136,7 @@ public class LibrarySystem {
             currBook.setStatus(Book.Status.CHECKED_OUT);
             currentBorrower.addBooksBorrowed(currBook);
             currBook.setReserved(null);
+            currentBorrower.setMessage(null);
             output.println("Borrowing confirmed! " + title + " is due: " + currBook.getDueDate() + ".");
             output.println("You now have " + currentBorrower.getBorrowCount() + " book(s) currently borrowed.");
             output.println("Press Enter to acknowledge completion.");
