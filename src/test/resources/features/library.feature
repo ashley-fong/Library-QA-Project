@@ -29,12 +29,14 @@ Feature: Managing books in a library system
     And they try to borrow "Hamlet"
     Then they should see "Hamlet" as checked out
     And they place a hold on "Hamlet"
+    And they are position 1 in the "Hamlet" queue
     And bob logs out
 
     When charlie logs in
     And they try to borrow "Hamlet"
     Then they should see "Hamlet" as on hold
     And they place a hold on "Hamlet"
+    And they are position 2 in the "Hamlet" queue
     And charlie logs out
 
     When alice logs in
@@ -53,3 +55,4 @@ Feature: Managing books in a library system
     Then "Hamlet" should be marked as checked out
     And charlie is still in the hold queue for "Hamlet"
 
+  Scenario: Interaction between borrowing limits and holds

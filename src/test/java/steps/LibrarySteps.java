@@ -4,6 +4,9 @@ import org.example.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LibrarySteps {
@@ -97,6 +100,18 @@ public class LibrarySteps {
         boolean success = system.holdBook(book);
         assertTrue(success, system.getCurrentBorrower().getUsername() + " should be able to place a hold on " + title);
         assertFalse(book.getHoldQueue().isEmpty());
+        assertTrue(book.getHoldQueue().contains(system.getCurrentBorrower()));
+    }
+
+    @Then("they are position {int} in the {string} queue")
+    public void user_position_in_queue(int position, String title) {
+        Book book = system.getInit().getCatalogue().findByTitle(title);
+        Borrower b = system.getCurrentBorrower();
+        assertFalse(book.getHoldQueue().isEmpty());
+
+        ArrayList<Borrower> queueList = new ArrayList<>(book.getHoldQueue());
+        int actualPosition = queueList.indexOf(b) + 1;
+        assertEquals(position, actualPosition,b.getUsername() + " should be at position " + position + " in the hold queue for " + title);
     }
 
     @Then("they should see {string} as on hold")
