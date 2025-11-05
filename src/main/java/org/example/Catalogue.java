@@ -17,6 +17,15 @@ public class Catalogue {
         return catalogue.size();
     }
 
+    public Book findByTitle(String title) {
+        for (Book b : catalogue) {
+            if (b.getTitle().equalsIgnoreCase(title)) {
+                return b;
+            }
+        }
+        return null;
+    }
+
     Book getBook(int index){
         return catalogue.get(index);
     }

@@ -12,8 +12,8 @@ public class Library {
         PrintWriter output = new PrintWriter(System.out);
 
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         boolean running = true;
         while (running) {

@@ -54,4 +54,15 @@ public class Initializations {
         return catalogue;
     }
 
+    public Borrower findByUsername(String username) {
+        if (username == null) return null;
+
+        for (Borrower b : getAccounts()) {
+            if (b.getUsername().equalsIgnoreCase(username)) {
+                return b;
+            }
+        }
+        return null;
+    }
+
 }

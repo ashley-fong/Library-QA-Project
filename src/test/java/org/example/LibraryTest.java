@@ -17,7 +17,7 @@ public class LibraryTest {
     @DisplayName("Check library catalogue size is 20")
     void RESP_01_test_01(){
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
+        Catalogue catalogue = system.getInit().initializeLibrary();
 
         int size = catalogue.getCatalogueSize();
 
@@ -29,7 +29,7 @@ public class LibraryTest {
     void RESP_01_test_02(){
 
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
+        Catalogue catalogue = system.getInit().initializeLibrary();
 
         Book book = catalogue.getBook(0);
         String title = book.getTitle();
@@ -40,9 +40,9 @@ public class LibraryTest {
     @DisplayName("Check borrower accounts size is 3")
     void RESP_02_test_01(){
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
+        system.getInit().initializeAccounts();
 
-        int size = system.init.getAccountSize();
+        int size = system.getInit().getAccountSize();
         assertEquals(3, size);
     }
 
@@ -50,8 +50,8 @@ public class LibraryTest {
     @DisplayName("Check borrower accounts for valid username - ashahlee")
     void RESP_02_test_02() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
-        Borrower borrower = system.init.getBorrower(0);
+        system.getInit().initializeAccounts();
+        Borrower borrower = system.getInit().getBorrower(0);
 
         String un = borrower.getUsername();
         assertEquals("ashahlee", un);
@@ -61,8 +61,8 @@ public class LibraryTest {
     @DisplayName("Check borrower accounts for valid password - password123")
     void RESP_02_test_03() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
-        Borrower borrower = system.init.getBorrower(0);
+        system.getInit().initializeAccounts();
+        Borrower borrower = system.getInit().getBorrower(0);
 
         String pw = borrower.getPassword();
         assertEquals("password123", pw);
@@ -72,7 +72,7 @@ public class LibraryTest {
     @DisplayName("Valid login returns true")
     void RESP_03_test_01() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
+        system.getInit().initializeAccounts();
 
         boolean result = system.authenticate("ashahlee", "password123");
         assertTrue(result);
@@ -92,7 +92,7 @@ public class LibraryTest {
     @DisplayName("Invalid login returns authentication error")
     void RESP_03_test_03() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
+        system.getInit().initializeAccounts();
 
         Scanner input = new Scanner("ashahlee\npassword\nashahlee\npassword123");
         StringWriter output = new StringWriter();
@@ -105,7 +105,7 @@ public class LibraryTest {
     @DisplayName("Valid login creates session for borrower")
     void RESP_04_test_01() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
+        system.getInit().initializeAccounts();
 
         boolean result = system.authenticate("ashahlee", "password123");
         assertTrue(result);
@@ -131,7 +131,7 @@ public class LibraryTest {
     @DisplayName("Borrower session is maintained until logout")
     void RESP_04_test_03() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
+        system.getInit().initializeAccounts();
 
         boolean result = system.authenticate("ashahlee", "password123");
         assertTrue(result);
@@ -150,8 +150,8 @@ public class LibraryTest {
     @DisplayName("Check that held book is returned and now available")
     void RESP_05_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -172,8 +172,8 @@ public class LibraryTest {
     @DisplayName("Check that held book is not available yet")
     void RESP_05_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -192,8 +192,8 @@ public class LibraryTest {
     @DisplayName("Check that only available books will be shown (when one is available and one isnt")
     void RESP_05_test_03() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -217,8 +217,8 @@ public class LibraryTest {
     @DisplayName("Display correct book details for held books")
     void RESP_06_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -245,7 +245,7 @@ public class LibraryTest {
     @DisplayName("Display book details when there are no held books")
     void RESP_06_test_02() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -261,7 +261,7 @@ public class LibraryTest {
     @DisplayName("Display operations to user")
     void RESP_07_test_01() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
 
@@ -281,8 +281,8 @@ public class LibraryTest {
     @DisplayName("Display current book count to user (2)")
     void RESP_08_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -304,7 +304,7 @@ public class LibraryTest {
     @DisplayName("Display current book count to user (0)")
     void RESP_08_test_02() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeAccounts();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -318,8 +318,8 @@ public class LibraryTest {
     @DisplayName("Display library collection to user (all available)")
     void RESP_09_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
 
@@ -336,7 +336,7 @@ public class LibraryTest {
     @DisplayName("Display library collection to user (those not available have due date)")
     void RESP_09_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
+        Catalogue catalogue = system.getInit().initializeLibrary();
 
         system.authenticate("ashahlee", "password123");
 
@@ -360,8 +360,8 @@ public class LibraryTest {
     @DisplayName("Display library collection to user (mix of available, checked out, and on hold)")
     void RESP_09_test_03() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -391,8 +391,8 @@ public class LibraryTest {
     @DisplayName("User selects available book to borrow")
     void RESP_10_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -422,8 +422,8 @@ public class LibraryTest {
     @DisplayName("User selects unavailable book to borrow")
     void RESP_10_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -453,8 +453,8 @@ public class LibraryTest {
     @DisplayName("Book is unavailable - offer hold")
     void RESP_11_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -488,8 +488,8 @@ public class LibraryTest {
     @DisplayName("Book is unavailable - user already has hold")
     void RESP_11_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -523,8 +523,8 @@ public class LibraryTest {
     @DisplayName("Book is unavailable - user has book borrowed")
     void RESP_11_test_03() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -558,8 +558,8 @@ public class LibraryTest {
     @DisplayName("Book is available - user at limit")
     void RESP_11_test_04() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -591,8 +591,8 @@ public class LibraryTest {
     @DisplayName("Book is unavailable - user places a hold")
     void RESP_11_test_05() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -629,8 +629,8 @@ public class LibraryTest {
     @DisplayName("User is eligible to borrow book (has space)")
     void RESP_12_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -663,8 +663,8 @@ public class LibraryTest {
     @DisplayName("User is not eligible (at max borrowing limit)")
     void RESP_12_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -697,8 +697,8 @@ public class LibraryTest {
     @DisplayName("Book has correct due date (14 days from current)")
     void RESP_13_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -726,8 +726,8 @@ public class LibraryTest {
     @DisplayName("Book has been updated to checked out and with correct due date")
     void RESP_14_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -756,8 +756,8 @@ public class LibraryTest {
     @DisplayName("Borrower has been updated to have book in borrowed list")
     void RESP_14_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -785,8 +785,8 @@ public class LibraryTest {
     @DisplayName("System displays borrow confirmation with due date")
     void RESP_15_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -816,8 +816,8 @@ public class LibraryTest {
     @DisplayName("System returns user to operations menu after borrow confirmation")
     void RESP_16_test_01()  {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -852,8 +852,8 @@ public class LibraryTest {
     @DisplayName("System presents borrower with currently borrowed books (1)")
     void RESP_17_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -874,8 +874,8 @@ public class LibraryTest {
     @DisplayName("Borrower does not have any currently borrowed books")
     void RESP_17_test_02() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
 //        system.getCurrentBorrower();
@@ -893,8 +893,8 @@ public class LibraryTest {
     @DisplayName("Borrower selects a book that they are currently borrowing")
     void RESP_18_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -916,8 +916,8 @@ public class LibraryTest {
     @DisplayName("System updates library and borrower account for the selected book")
     void RESP_18_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -941,8 +941,8 @@ public class LibraryTest {
     @DisplayName("Borrower selects a book/enters a title they are not currently borrowing")
     void RESP_18_test_03() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -964,8 +964,8 @@ public class LibraryTest {
     @DisplayName("Returned book has a hold")
     void RESP_19_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -975,7 +975,7 @@ public class LibraryTest {
         book1.setStatus(Book.Status.CHECKED_OUT);
         book1.setDueDate(LocalDate.now());
 
-        Borrower b2 = system.init.getBorrower(1);
+        Borrower b2 = system.getInit().getBorrower(1);
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
@@ -991,8 +991,8 @@ public class LibraryTest {
     @DisplayName("Returned book with hold is reserved for next in queue")
     void RESP_19_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -1002,7 +1002,7 @@ public class LibraryTest {
         book1.setStatus(Book.Status.CHECKED_OUT);
         book1.setDueDate(LocalDate.now());
 
-        Borrower b2 = system.init.getBorrower(1);
+        Borrower b2 = system.getInit().getBorrower(1);
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
@@ -1018,8 +1018,8 @@ public class LibraryTest {
     @DisplayName("Next borrower in queue receives message about book")
     void RESP_19_test_03() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -1029,7 +1029,7 @@ public class LibraryTest {
         book1.setStatus(Book.Status.CHECKED_OUT);
         book1.setDueDate(LocalDate.now());
 
-        Borrower b2 = system.init.getBorrower(1);
+        Borrower b2 = system.getInit().getBorrower(1);
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
@@ -1045,8 +1045,8 @@ public class LibraryTest {
     @DisplayName("System and borrower acknowledge return")
     void RESP_20_test_01() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -1056,7 +1056,7 @@ public class LibraryTest {
         book1.setStatus(Book.Status.CHECKED_OUT);
         book1.setDueDate(LocalDate.now());
 
-        Borrower b2 = system.init.getBorrower(1);
+        Borrower b2 = system.getInit().getBorrower(1);
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
@@ -1073,8 +1073,8 @@ public class LibraryTest {
     @DisplayName("System returns to operations after return")
     void RESP_20_test_02() {
         LibrarySystem system = new LibrarySystem();
-        Catalogue catalogue = system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        Catalogue catalogue = system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
         Borrower borrower = system.getCurrentBorrower();
@@ -1084,7 +1084,7 @@ public class LibraryTest {
         book1.setStatus(Book.Status.CHECKED_OUT);
         book1.setDueDate(LocalDate.now());
 
-        Borrower b2 = system.init.getBorrower(1);
+        Borrower b2 = system.getInit().getBorrower(1);
         book1.holdQueue.add(b2);
 
         StringWriter output = new StringWriter();
@@ -1106,8 +1106,8 @@ public class LibraryTest {
     @DisplayName("Borrower selects logout and system confirms")
     void RESP_21_test_01() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
 //        system.getCurrentBorrower();
@@ -1124,8 +1124,8 @@ public class LibraryTest {
     @DisplayName("System clears the session of the current borrower")
     void RESP_22_test_01() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
 //        system.getCurrentBorrower();
@@ -1143,8 +1143,8 @@ public class LibraryTest {
     @DisplayName("System returns to user authentication")
     void RESP_23_test_01() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         system.authenticate("ashahlee", "password123");
 

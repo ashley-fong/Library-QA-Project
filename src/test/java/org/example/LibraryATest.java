@@ -15,8 +15,8 @@ public class LibraryATest {
     @DisplayName("Multi-User Borrow and Return with Availability Validated")
     void A_TEST_01() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeLibrary();
-        system.init.initializeAccounts();
+        system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
 
         // User Session 1
         Scanner u1input1 = new Scanner("ashahlee\npassword123\n");
@@ -119,10 +119,10 @@ public class LibraryATest {
     @DisplayName("Initialization and Authentication with Error Handling")
     void A_TEST_02() {
         LibrarySystem system = new LibrarySystem();
-        system.init.initializeLibrary();
-        system.init.initializeAccounts();
-        assertEquals(20, system.init.getCatalogue().getCatalogueSize());
-        assertEquals(3, system.init.getAccountSize());
+        system.getInit().initializeLibrary();
+        system.getInit().initializeAccounts();
+        assertEquals(20, system.getInit().getCatalogue().getCatalogueSize());
+        assertEquals(3, system.getInit().getAccountSize());
 
         Scanner u1input1 = new Scanner("ashahlee\npassword123\n");
         StringWriter u1output1 = new StringWriter();
