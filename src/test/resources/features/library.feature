@@ -80,3 +80,16 @@ Feature: Managing books in a library system
     Then the borrowing count should be 2
     And they borrow "The Hobbit"
     And "The Hobbit" should be marked as checked out
+
+  Scenario: Users have no borrowed books
+    Given alice logs in
+    And the borrowing count should be 0
+    When they try to return "Hamlet"
+    Then the borrowing count should be 0
+    And the borrow list should be empty
+    And all books should be available
+
+    When bob logs in
+    Then the borrowing count should be 0
+    And the borrow list should be empty
+    And all books should be available

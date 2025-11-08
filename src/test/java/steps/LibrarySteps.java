@@ -154,4 +154,29 @@ public class LibrarySteps {
         Borrower b = system.getCurrentBorrower();
         assertEquals(capacity, b.getBorrowCount());
     }
+
+    @When("they try to return {string}")
+    public void user_tries_to_return_book(String title){
+        boolean success = system.returnBook(title);
+        assertFalse(success, system.getCurrentBorrower().getUsername() + " should not be able to return " + title);
+    }
+
+    @Then("the borrow list should be empty")
+    public void borrow_list_empty(){
+        Borrower b = system.getCurrentBorrower();;
+        ArrayList<Book> borrowList = b.getBooksBorrowed();
+        assertTrue(borrowList.isEmpty());
+    }
+
+    @Then("all books should be available")
+    public void all_books_available(){
+        int availCount = 0;
+        for (int i = 0; i < system.getInit().getCatalogue().getCatalogueSize(); i++) {
+            Book b = system.getInit().getCatalogue().getBook(i);
+            assertEquals(Book.Status.AVAILABLE, b.getStatus(), b.getTitle() + " should be available");
+            availCount++;
+        }
+
+        assertEquals(20, availCount);
+    }
 }
