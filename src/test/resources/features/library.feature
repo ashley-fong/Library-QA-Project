@@ -16,7 +16,7 @@ Feature: Managing books in a library system
     When alice logs out
     And bob logs in
     Then they should see "Hamlet" as checked out
-#
+
     When bob logs out
     And alice logs in
     And they return "Hamlet"
@@ -56,3 +56,27 @@ Feature: Managing books in a library system
     And charlie is still in the hold queue for "Hamlet"
 
   Scenario: Interaction between borrowing limits and holds
+    Given alice is currently borrowing "Hamlet"
+    And alice is currently borrowing "1984"
+    And alice is currently borrowing "Jane Eyre"
+    And bob is currently borrowing "The Hobbit"
+
+    When alice logs in
+    And they try to borrow "The Hobbit"
+    Then they are at the borrowing limit
+    And they should see "The Hobbit" as checked out
+    And they place a hold on "The Hobbit"
+    And they are position 1 in the "The Hobbit" queue
+    And alice logs out
+
+    When bob logs in
+    And they return "The Hobbit"
+    Then alice should receive a notification that "The Hobbit" is available
+    And "The Hobbit" should be reserved for alice
+    And bob logs out
+
+    When alice logs in
+    And they return "Hamlet"
+    Then the borrowing count should be 2
+    And they borrow "The Hobbit"
+    And "The Hobbit" should be marked as checked out

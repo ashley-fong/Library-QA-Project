@@ -4,9 +4,7 @@ import org.example.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
-
 import java.util.ArrayList;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LibrarySteps {
@@ -22,7 +20,8 @@ public class LibrarySteps {
 
     @Given("has a book titled {string}")
     public void the_library_has_book(String title) {
-        system.getInit().getCatalogue().findByTitle(title);
+        Book b = system.getInit().getCatalogue().findByTitle(title);
+        assertEquals(title, b.getTitle());
     }
 
     @Given("{word} logs in")
@@ -144,4 +143,15 @@ public class LibrarySteps {
         assertTrue(tempUser.getBookHolds().contains(book));
     }
 
+    @Then("they are at the borrowing limit")
+    public void user_at_borrowing_limit(){
+        Borrower b = system.getCurrentBorrower();
+        assertEquals(3, b.getBorrowCount());
+    }
+
+    @Then("the borrowing count should be {int}")
+    public void user_borrowing_count(int capacity){
+        Borrower b = system.getCurrentBorrower();
+        assertEquals(capacity, b.getBorrowCount());
+    }
 }

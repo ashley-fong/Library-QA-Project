@@ -26,7 +26,7 @@ public class Catalogue {
         return null;
     }
 
-    Book getBook(int index){
+    public Book getBook(int index){
         return catalogue.get(index);
     }
 

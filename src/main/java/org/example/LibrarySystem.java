@@ -214,6 +214,11 @@ public class LibrarySystem {
         boolean success = returnBook(title);
 
         if (!success) {
+            if (currentBorrower.getBorrowCount() <= 0) {
+                output.println("You have no books currently borrowed.");
+                output.flush();
+                return false;
+            }
             output.println("Book with this title is not currently borrowed.");
             output.flush();
             return false;
