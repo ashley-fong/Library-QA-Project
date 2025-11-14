@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class LibrarySteps {
 
     private LibrarySystem system;
+    private boolean result;
 
     @Given("the library is initialized")
     public void the_library_is_initialized() {
@@ -19,39 +20,48 @@ public class LibrarySteps {
         system.getInit().initializeAccounts();
     }
 
-    @Given("has a book titled {string}")
-    public void the_library_has_book(String title) {
-        Book b = system.getInit().getCatalogue().findByTitle(title);
-        assertEquals(title, b.getTitle());
-    }
+    @Given("{string} logs in with password {string}")
+    public void user_logs_in(String username, String password) {
+        system.authenticate(username, password);
+        assertEquals(username, system.getCurrentBorrower().getUsername(), "Expected result to be " + username + " but got " + system.getCurrentBorrower().getUsername());
+        assertEquals(password, system.getCurrentBorrower().getPassword(), "Expected result to be " + password + " but got " + system.getCurrentBorrower().getPassword());
 
-    @Given("{word} logs in")
-    public void user_logs_in(String username) {
-        Borrower b = system.getInit().findByUsername(username);
-        system.authenticate(b.getUsername(), b.getPassword());
-        assertEquals(b, system.getCurrentBorrower(), "Expected result to be " + b + " but got " + system.getCurrentBorrower());
     }
 
     @When("they borrow {string}")
     public void user_borrows_book(String title) {
-        boolean success = system.borrowBook(title);
-        assertTrue(success);
+        result = system.borrowBook(title);
     }
 
-    @Then("{string} should be marked as {word}")
+    @Then("the borrow on {string} should be successful")
+    public void borrow_is_successful(String title) {
+        assertTrue(result);
+        Book b = system.getInit().initializeLibrary().findByTitle(title);
+        assertTrue(system.getCurrentBorrower().getBooksBorrowed().contains(b));
+        assertTrue(system.getCurrentBorrower().hasBorrowed(b));
+    }
+
+    @Then("the borrow on {string} should be unsuccessful")
+    public void borrow_is_unsuccessful(String title) {
+        assertFalse(result);
+        Book b = system.getInit().initializeLibrary().findByTitle(title);
+        assertFalse(system.getCurrentBorrower().getBooksBorrowed().contains(b));
+    }
+
+    @Then("{string} should be marked as {string}")
     public void book_status(String title, String status) {
         Book b = system.getInit().getCatalogue().findByTitle(title);
         assertEquals(status, b.getStatus().toString());
     }
 
-    @When("{word} logs out")
+    @When("{string} logs out")
     public void user_logs_out(String username) {
         system.logout();
         Borrower b = system.getCurrentBorrower();
         assertNull(b, username + " logged out, expected result is null and got " + b);
     }
 
-    @Then("they should see {string} as {word}")
+    @Then("they should see {string} as {string}")
     public void user_sees_book_status(String title, String status) {
         Book b = system.getInit().getCatalogue().findByTitle(title);
         assertEquals(status, b.getStatus().toString());
@@ -59,11 +69,22 @@ public class LibrarySteps {
 
     @When("they return {string}")
     public void user_returns_book(String title) {
-        boolean success = system.returnBook(title);
-        assertTrue(success);
+        result = system.returnBook(title);
     }
 
-    @Then("{word} should see that {string} is {word}")
+    @Then("the return on {string} should be successful")
+    public void return_is_successful(String title) {
+        assertTrue(result);
+        Book b = system.getInit().initializeLibrary().findByTitle(title);
+        assertFalse(system.getCurrentBorrower().getBooksBorrowed().contains(b));
+    }
+
+    @Then("the return on {string} should be unsuccessful")
+    public void return_is_unsuccessful(String title) {
+        assertFalse(result, system.getCurrentBorrower().getUsername() + " should not be able to return " + title);
+    }
+
+    @Then("{string} should see that {string} is {string}")
     public void other_user_sees_book_available(String username, String title, String status) {
         Borrower tempUser = system.getInit().findByUsername(username);
         system.authenticate(tempUser.getUsername(), tempUser.getPassword());
@@ -71,7 +92,7 @@ public class LibrarySteps {
         assertEquals(status, b.getStatus().toString());
     }
 
-    @Given("{word} is currently borrowing {string}")
+    @Given("{string} is currently borrowing {string}")
     public void user_is_the_current_borrower(String username, String title) {
         Borrower b = system.getInit().findByUsername(username);
         system.authenticate(b.getUsername(), b.getPassword());
@@ -83,17 +104,21 @@ public class LibrarySteps {
 
     @When("they try to borrow {string}")
     public void user_tries_to_borrow_book(String title){
-        boolean success = system.borrowBook(title);
-        assertFalse(success, system.getCurrentBorrower().getUsername() + " should not be able to borrow " + title);
+        result = system.borrowBook(title);
     }
 
     @But("they can place a hold on {string}")
     public void user_places_hold(String title) {
         Book book = system.getInit().getCatalogue().findByTitle(title);
-        boolean success = system.holdBook(book);
-        assertTrue(success, system.getCurrentBorrower().getUsername() + " should be able to place a hold on " + title);
-        assertFalse(book.getHoldQueue().isEmpty());
-        assertTrue(book.getHoldQueue().contains(system.getCurrentBorrower()));
+        result = system.holdBook(book);
+    }
+
+    @Then("the hold on {string} should be successful")
+    public void hold_is_successful(String title) {
+        assertTrue(result, system.getCurrentBorrower().getUsername() + " should be able to place a hold");
+        Book b = system.getInit().initializeLibrary().findByTitle(title);
+        assertTrue(system.getCurrentBorrower().hasHold(b));
+        assertTrue(system.getCurrentBorrower().getBookHolds().contains(b));
     }
 
     @Then("they are position {int} in the {string} queue")
@@ -107,7 +132,7 @@ public class LibrarySteps {
         assertEquals(position, actualPosition,b.getUsername() + " should be at position " + position + " in the hold queue for " + title);
     }
 
-    @Then("{word} should receive a notification that {string} is available")
+    @Then("{string} should receive a notification that {string} is available")
     public void user_receives_notification(String username, String title) {
         Borrower tempUser = system.getInit().findByUsername(username);
         system.authenticate(tempUser.getUsername(), tempUser.getPassword());
@@ -115,7 +140,7 @@ public class LibrarySteps {
         assertTrue(tempUser.getMessage().contains(title));
     }
 
-    @Then("{string} should be reserved for {word}")
+    @Then("{string} should be reserved for {string}")
     public void book_is_reserved_for_user(String title, String username){
         Book book = system.getInit().initializeLibrary().findByTitle(title);
         Borrower reserved = book.getReserved();
@@ -123,7 +148,7 @@ public class LibrarySteps {
         assertEquals(b, reserved);
     }
 
-    @Then("{word} is still in the hold queue for {string}")
+    @Then("{string} is still in the hold queue for {string}")
     public void user_is_in_hold_queue(String username, String title){
         Book book = system.getInit().initializeLibrary().findByTitle(title);
         Borrower tempUser = system.getInit().findByUsername(username);
@@ -137,16 +162,17 @@ public class LibrarySteps {
         assertEquals(3, b.getBorrowCount());
     }
 
-    @Then("the borrowing count should be {int}")
-    public void user_borrowing_count(int capacity){
+    @Then("the borrowing capacity should be {int}")
+    public void user_borrowing_capacity(int capacity){
         Borrower b = system.getCurrentBorrower();
-        assertEquals(capacity, b.getBorrowCount());
+        int count = b.getBorrowCount();
+        assertEquals(capacity, 3-count);
     }
 
     @When("they try to return {string}")
     public void user_tries_to_return_book(String title){
-        boolean success = system.returnBook(title);
-        assertFalse(success, system.getCurrentBorrower().getUsername() + " should not be able to return " + title);
+        result = system.returnBook(title);
+//        assertFalse(success, system.getCurrentBorrower().getUsername() + " should not be able to return " + title);
     }
 
     @Then("the borrow list should be empty")
@@ -174,7 +200,7 @@ public class LibrarySteps {
         assertEquals(count, b.getBookHolds().size());
     }
 
-    @Then("{string} is in the borrow list of {word}")
+    @Then("{string} is in the borrow list of {string}")
     public void in_user_borrows(String title, String username) {
         Borrower b = system.getInit().findByUsername(username);
         Book book = system.getInit().initializeLibrary().findByTitle(title);

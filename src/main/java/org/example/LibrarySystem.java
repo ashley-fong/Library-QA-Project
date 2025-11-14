@@ -119,7 +119,7 @@ public class LibrarySystem {
             if (currBook == null) {
                 output.println("Book with this title is not in library.");
                 output.flush();
-                continue;
+                break;
             }
 
             boolean success = true;
@@ -127,12 +127,10 @@ public class LibrarySystem {
             if (currentBorrower.hasHold(currBook)){
                 output.println("You already have a hold on this book");
                 output.flush();
-//                borrowBooks(input, output);
                 success = false;
             } else if (currentBorrower.hasBorrowed(currBook)){
                 output.println("You already have this book checked out");
                 output.flush();
-//                borrowBooks(input, output);
                 success = false;
             } else if (currBook.getStatus() != Book.Status.AVAILABLE || currBook.getReserved() != null) {
                 output.println("This book is unavailable - you can place a hold");
