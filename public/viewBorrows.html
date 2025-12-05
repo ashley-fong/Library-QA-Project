@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+</head>
+<body>
+    <h1>Library Management System</h1>
+    <h2>Current Borrowed Books</h2>
+    <!-- <h2 id="welcomeMessage"></h2> -->
+
+    <form id="returnForm">
+        <div id="booksReturn"></div>
+    </form>
+
+    <button id="returnMenu">Return to Menu</button> <br>
+
+    <script>
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const booksReturn = document.getElementById("booksReturn");
+        const borrowForm = document.getElementById("borrowForm");
+        const returnMenu = document.getElementById('returnMenu');
+        
+        loadUser();
+
+        async function loadUser() {
+
+            const username = localStorage.getItem("username");
+            // welcomeMessage.textContent = `Welcome ${username}!`;
+        }
+
+    async function loadBorrows() {
+        const username = localStorage.getItem("username");
+
+        if (!username) {
+            return;
+        }
+
+        const response = await fetch(`/api/borrower?username=${encodeURIComponent(username)}`);
+        const books = await response.json();
+
+        booksReturn.innerHTML = "";
+        if (books.length === 0) {
+            booksReturn.innerHTML = "<p>You have no borrowed books.</p>";
+            return;
+        }
+
+        books.forEach((book, index) => {
+            const div = document.createElement("div");
+            div.innerHTML = `
+                <label name="book" value="${book.title}" id="book${index}">
+                <label for="book${index}">
+                    <strong>${book.title}</strong> by ${book.author} |
+                    Due Date: ${book.dueDate ? book.dueDate : "N/A"}
+                </label>
+            `;
+            booksReturn.appendChild(div);
+        });
+    }
+    loadBorrows();
+
+    returnMenu.addEventListener('click', async () => {
+        window.location.href = 'http://localhost:3000/menu.html';
+    });
+    </script>
+</body>
+</html>

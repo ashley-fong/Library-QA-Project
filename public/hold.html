@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+</head>
+<body>
+    <h1>Library Management System</h1>
+    <h2>Hold Book</h2>
+    <label id="countMessage"></label> <br> <br>
+
+    <form id="holdForm">
+        <div id="booksHold"></div>
+        <button id=holdSubmit type="submit">Hold Book</button>
+    </form>
+    <p id="holdMessage"></p>
+
+    <button id="returnMenu">Return to Menu</button> <br>
+
+    <script>
+        const countMessage = document.getElementById('countMessage');
+        const booksHold = document.getElementById("booksHold");
+        const holdForm = document.getElementById("holdForm");
+        const holdSubmit = document.getElementById('holdSubmit');
+        // const bookInput = document.getElementById('bookInput');
+        const holdMessage = document.getElementById('holdMessage');
+        const returnMenu = document.getElementById('returnMenu');
+        
+        loadUser();
+
+        async function loadUser() {
+            const username = localStorage.getItem("username");
+            // welcomeMessage.textContent = `Welcome ${username}!`;
+        }
+
+        async function loadHoldCount() {
+            try{
+                const username = localStorage.getItem("username");
+
+                const response = await fetch(`/api/holdcount?username=${encodeURIComponent(username)}`, {
+                    // method: "GET",
+                    // headers: { "Content-Type": "application/json" },
+                    // body: JSON.stringify({ username })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if(data.message === null) {
+                        countMessage.textContent = `Your hold count is 0.`
+                    } else {
+                        countMessage.textContent = `Your hold count is ${data.message}.`;
+
+                    }
+                } else {
+                    console.error('Notif error');
+                    countMessage.textContent = `hold count error`;
+                }
+
+            } catch (error) {
+                console.error("error getting count: ", error);
+
+            }
+        }
+
+        async function loadCatalogue() {
+            const username = localStorage.getItem("username");
+            if (!username) return;
+
+            const response = await fetch("/api/catalogue");
+            const books = await response.json();
+
+            const currentBorrowerResponse = await fetch(`/api/borrowerbooks?username=${encodeURIComponent(username)}`);
+            const borrowerData = await currentBorrowerResponse.json();
+
+            const borrowedBooks = borrowerData.booksBorrowed || [];
+            const heldBooks = borrowerData.bookHolds || [];
+
+            // show unavailable and not borrowed and not held
+            const holdableBooks = books.filter(book =>
+                book.status !== "AVAILABLE" &&
+                !borrowedBooks.some(b => b.title === book.title) &&
+                !heldBooks.some(b => b.title === book.title)
+            );
+            
+            const booksHold = document.getElementById("booksHold");
+            booksHold.innerHTML = "";
+                if (holdableBooks.length === 0) {
+                booksHold.innerHTML = "No unavailable books to hold.";
+                holdSubmit.disabled = true;
+                return;
+            }
+            
+            holdSubmit.disabled = false;
+
+            holdableBooks.forEach((book, index) => {
+                const div = document.createElement("div");
+                div.innerHTML = `
+                    <input type="radio" name="book" value="${book.title}" id="book${index}">
+                    <label for="book${index}">
+                        <strong>${book.title}</strong> by ${book.author} |
+                        Status: ${book.status}
+                    </label>
+                `;
+                booksHold.appendChild(div);
+            });
+        }
+
+        loadHoldCount()
+        loadCatalogue();
+
+        holdSubmit.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const selectedBook = document.querySelector('input[name="book"]:checked');
+            const username = localStorage.getItem("username");
+            if (!selectedBook) {
+                alert("Please select a book to hold.");
+                return;
+            }
+
+            const bookTitle = selectedBook.value;
+
+            try {
+                const response = await fetch("/api/hold", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, bookTitle })
+                });
+
+                const data = await response.json();
+                holdMessage.textContent = response.ok ? data.message : data.error;
+                await loadCatalogue();
+                await loadHoldCount();
+            
+            } catch (err) {
+                console.error(err);
+                holdMessage.textContent = "Network error.";
+            }
+        });
+
+        returnMenu.addEventListener('click', async () => {
+            window.location.href = 'http://localhost:3000/menu.html';
+        });
+
+    </script>
+</body>
+</html>

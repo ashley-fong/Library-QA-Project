@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Start - Library</title>
+</head>
+<body>
+    <h1>Welcome to the Library Management System</h1>
+    <div>
+        <h2> Username </h2>
+    </div>
+    <div>
+        <input type="text" id="usernameInput" placeholder="Enter your username">
+    </div>
+    <div>
+        <h2> Password </h2>
+    </div>
+    <div>
+        <input type="text" id="passwordInput" placeholder="Enter your password">
+    </div>
+    <br>
+    <div>
+        <button id="loginButton">Login</button>
+    </div>
+
+    <script>
+        const usernameInput = document.getElementById('usernameInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginButton = document.getElementById('loginButton');
+
+        loginButton.addEventListener('click', async () => {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!username || !password) {
+                alert('Please enter your username and password');
+                return;
+            }
+
+            try {
+                // Send name to server
+                const response = await fetch('/api/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log("Logged in user:", data.user);
+                    localStorage.setItem("username", data.user.username);
+
+                    window.location.href = '/menu.html';
+                } else {
+                    console.error('Wrong user or password');
+                    alert('Invalid username or password');
+                }
+
+            } catch (error) {
+                console.error('Error during start:', error);
+                alert('Error during start');
+            }
+        });
+
+        // Allow Enter key to submit
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                loginButton.click();
+            }
+        });
+    </script>
+</body>
+</html>

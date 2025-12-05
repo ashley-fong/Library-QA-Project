@@ -1,0 +1,28 @@
+{
+  "name": "demosimple",
+  "version": "1.0.0",
+  "main": "cypress.config.js",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^15.7.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashley-fong/A1-Fong-Ashley-101226835.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ashley-fong/A1-Fong-Ashley-101226835/issues"
+  },
+  "homepage": "https://github.com/ashley-fong/A1-Fong-Ashley-101226835#readme",
+  "description": ""
+}

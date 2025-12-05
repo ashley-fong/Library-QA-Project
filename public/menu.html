@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+</head>
+<body>
+    <h1>Library Management System</h1>
+    <h2 id="welcomeMessage"></h2>
+    <label id="notifMessage"></label> <br> <br>
+
+    <!-- <input type="text" id="itemInput" placeholder="Enter item name"> -->
+    <button id="viewCatalogue">View Catalogue</button> <br> <br>
+    <button id="viewMyBorrows">View My Borrowed Books</button> <br> <br>
+    <button id="viewHolds">View My Holds</button> <br> <br>
+    <button id="borrowButton">Borrow Book</button> <br> <br>
+    <button id="returnButton">Return Book</button> <br> <br>
+    <button id="holdButton">Hold Book</button> <br> <br>
+    <button id="logoutButton">Logout</button> <br> <br>
+
+    <script>
+        const notifMessage = document.getElementById('notifMessage');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const viewCatalogue = document.getElementById('viewCatalogue');
+        const viewMyBorrows = document.getElementById('viewMyBorrows');
+        const viewHolds = document.getElementById('viewHolds');
+        const borrowButton = document.getElementById('borrowButton');
+        const returnButton = document.getElementById('returnButton');
+        const holdButton = document.getElementById('holdButton');
+        const logoutButton = document.getElementById('logoutButton');
+
+        // Load user info from server
+        loadUser();
+        loadNotifs();
+
+        async function loadUser() {
+            // try {
+                // const response = await fetch('/api/start');
+                // if (response.ok) {
+            const username = localStorage.getItem("username");
+            welcomeMessage.textContent = `Welcome ${username}!`;
+        }
+
+        async function loadNotifs() {
+            const username = localStorage.getItem("username");
+            const response = await fetch(`/api/notification?username=${encodeURIComponent(username)}`)
+
+            if (response.ok) {
+                const data = await response.json();
+                // console.log("Logged in user:", data.user);
+                // localStorage.setItem("username", data.user.username);
+                notifMessage.textContent = data.message || "No notifications.";
+
+            } else {
+                console.error('Notif error');
+                notifMessage.textContent = `No notifs`;
+            }
+        }
+
+        viewCatalogue.addEventListener('click', async () => {
+            window.location.href = 'http://localhost:3000/viewCatalogue.html';
+        });
+
+        viewMyBorrows.addEventListener('click', async () => {
+            window.location.href = 'http://localhost:3000/viewBorrows.html';
+        });
+        
+        viewHolds.addEventListener('click', async () => {
+            window.location.href = 'http://localhost:3000/viewHolds.html';
+        });
+
+        borrowButton.addEventListener('click', async () => {
+            window.location.href = 'http://localhost:3000/borrow.html';
+        });
+
+        returnButton.addEventListener('click', async () => {
+            window.location.href = 'http://localhost:3000/return.html';
+        });
+
+        holdButton.addEventListener('click', async () => {
+            window.location.href = 'http://localhost:3000/hold.html';
+        });
+
+        logoutButton.addEventListener('click', async () => {
+            const username = localStorage.getItem("username");            
+            try {
+                const response = await fetch('/api/clearNotification', {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username })
+                });
+
+                if (response.ok) {
+                    notifMessage.textContent = "No notifications.";
+                } else {
+                    notifMessage.textContent = "Failed to clear notification.";
+                }                
+                await fetch('/api/logout', { method: 'POST' });
+            } catch (error) {
+                console.error("Error logging out:", error);
+            }            
+            localStorage.removeItem("username");
+
+            window.location.href = 'http://localhost:3000/start.html';
+        });
+
+    </script>
+</body>
+</html>

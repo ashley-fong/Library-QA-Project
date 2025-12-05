@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+</head>
+<body>
+    <h1>Library Management System</h1>
+    <h2>Return Book</h2>
+    <label id="countMessage"></label> <br> <br>
+
+    <form id="returnForm">
+        <div id="booksReturn"></div>
+        <button id=returnSubmit type="submit">Return Book</button>
+    </form>
+    <p id="returnMessage"></p>
+
+    <button id="returnMenu">Return to Menu</button> <br>
+
+    <script>
+        const countMessage= document.getElementById('countMessage');
+        const booksReturn = document.getElementById("booksReturn");
+        const borrowForm = document.getElementById("borrowForm");
+        const returnSubmit = document.getElementById('returnSubmit');
+        // const bookInput = document.getElementById('bookInput');
+        const returnMessage = document.getElementById('returnMessage');
+        const returnMenu = document.getElementById('returnMenu');
+        
+        loadUser();
+
+        async function loadUser() {
+
+            const username = localStorage.getItem("username");
+            // welcomeMessage.textContent = `Welcome ${username}!`;
+        }
+
+        async function loadBorrowCount() {
+            try{
+                const username = localStorage.getItem("username");
+
+                const response = await fetch(`/api/borrowcount?username=${encodeURIComponent(username)}`, {
+                    // method: "GET",
+                    // headers: { "Content-Type": "application/json" },
+                    // body: JSON.stringify({ username })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if(data.message === null) {
+                        countMessage.textContent = `Your borrow count is 0.`
+                        returnSubmit.disabled = true
+                    } else {
+                        countMessage.textContent = `Your borrow count is ${data.message}.`;
+                        returnSubmit.disabled = false
+
+                    }
+                } else {
+                    console.error('Notif error');
+                    countMessage.textContent = `count error`;
+                }
+
+            } catch (error) {
+                console.error("error getting count: ", error);
+
+            }
+        }
+
+    async function loadBorrows() {
+        const username = localStorage.getItem("username");
+
+        if (!username) {
+            returnMessage.textContent = "Not logged in";
+            return;
+        }
+
+        const response = await fetch(`/api/borrower?username=${encodeURIComponent(username)}`);
+        const books = await response.json();
+
+        booksReturn.innerHTML = "";
+        if (books.length === 0) {
+            booksReturn.innerHTML = "<p>You have no borrowed books.</p>";
+            returnSubmit.disabled = true;
+            return;
+        }
+        returnSubmit.disabled = false;
+
+        books.forEach((book, index) => {
+            const div = document.createElement("div");
+            div.innerHTML = `
+                <input type="radio" name="book" value="${book.title}" id="book${index}">
+                <label for="book${index}">
+                    <strong>${book.title}</strong> by ${book.author} |
+                    Due Date: ${book.dueDate ? book.dueDate : "N/A"}
+                </label>
+            `;
+            booksReturn.appendChild(div);
+        });
+    }
+    loadBorrowCount();
+    loadBorrows();
+
+    returnSubmit.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const selectedBook = document.querySelector('input[name="book"]:checked');
+        const username = localStorage.getItem("username");
+        if (!selectedBook) {
+            alert("Please select a book to return.");
+            return;
+        }
+
+        const bookTitle = selectedBook.value;
+
+        try {
+            const response = await fetch("/api/return", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, bookTitle })
+            });
+
+            const data = await response.json();
+            returnMessage.textContent = response.ok ? data.message : data.error;
+            await loadBorrows();
+            await loadBorrowCount();
+        
+        } catch (err) {
+            console.error(err);
+            borrowMessage.textContent = "Network error.";
+        }
+    });
+
+
+    returnMenu.addEventListener('click', async () => {
+        window.location.href = 'http://localhost:3000/menu.html';
+    });
+    </script>
+</body>
+</html>
