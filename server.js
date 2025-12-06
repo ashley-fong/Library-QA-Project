@@ -70,15 +70,10 @@ app.get("/api/notification", (req, res) => {
 
     res.json({
         message: msg
-        // ,
-        // user: {
-        //     username: borrower.username,
-        //     booksBorrowed: borrower.booksBorrowed.length,
-        //     bookHolds: borrower.bookHolds.length
-        // }
     });
 });
 
+// clear notification
 app.post("/api/clearNotification", (req, res) => {
     const { username } = req.body;
 
@@ -126,9 +121,6 @@ app.post("/api/borrow", (req, res) => {
             dueDate: borrowedBook.dueDate
         }
     });
-
-    // Optional reset
-    // system.currentBorrower = null;
 });
 
 // Get borrowed book count for a user
@@ -192,7 +184,7 @@ app.get("/api/borrowerbooks", (req, res) => {
     });
 });
 
-// Get borrowed books for a user
+// Get held books for a user
 app.get("/api/borrowerholds", (req, res) => {
     const username = req.query.username;
 
@@ -205,7 +197,6 @@ app.get("/api/borrowerholds", (req, res) => {
     res.json(borrower.getBookHolds().map(book => {
         const queue = book.getHoldQueue();
             
-            // Find the position of THIS borrower inside the queue
             const position = queue.findIndex(b => b.username === username) + 1;
 
             return {
@@ -213,13 +204,12 @@ app.get("/api/borrowerholds", (req, res) => {
                 author: book.getAuthor(),
                 status: book.getStatus(),
                 position: position
-                // queueLength: queue.length     // 👈 optional extra info
             };
         }
     ))
 });
 
-// Get borrowed book count for a user
+// Get hold book count for a user
 app.get("/api/holdcount", (req, res) => {
     const username = req.query.username;
 
@@ -251,8 +241,6 @@ app.post("/api/return", (req, res) => {
     if (!borrower) {
         return res.status(404).json({ error: "User not found" });
     }
-
-    // Set current user
     system.currentBorrower = borrower;
 
     const result = system.returnBook(bookTitle);
@@ -270,9 +258,6 @@ app.post("/api/return", (req, res) => {
             author: returnedBook.author
         }
     });
-
-    // Optional reset
-    // system.currentBorrower = null;
 });
 
 // Hold a book
@@ -288,8 +273,6 @@ app.post("/api/hold", (req, res) => {
     if (!borrower) {
         return res.status(404).json({ error: "User not found" });
     }
-
-    // Set current user
     system.currentBorrower = borrower;
 
     const heldBook = system.getInit().getCatalogue().findByTitle(bookTitle);
@@ -310,8 +293,6 @@ app.post("/api/hold", (req, res) => {
         }
     });
 
-    // Optional reset
-    // system.currentBorrower = null;
 });
 
 // logout 
@@ -320,7 +301,9 @@ app.post("/logout", (req, res) => {
     res.json({ message: "Logged out" });
 });
 
+// reset
 app.post('/api/reset', (req, res) => {
+    // reinitialize the system
     system = new LibrarySystem();
     system.getInit().initializeLibrary();
     system.getInit().initializeAccounts();
@@ -332,7 +315,6 @@ app.post('/api/reset', (req, res) => {
 
 app.use(express.static('public'));
 
-// ----------------------------
 app.listen(PORT, () => {
     console.log(`Library server running on http://localhost:${PORT}`);
 });

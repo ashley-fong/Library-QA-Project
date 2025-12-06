@@ -22,7 +22,6 @@
         const booksContainer = document.getElementById("booksContainer");
         const borrowForm = document.getElementById("borrowForm");
         const borrowSubmit = document.getElementById('borrowSubmit');
-        // const bookInput = document.getElementById('bookInput');
         const borrowMessage = document.getElementById('borrowMessage');
         const returnMenu = document.getElementById('returnMenu');
         
@@ -39,9 +38,6 @@
                 const username = localStorage.getItem("username");
 
                 const response = await fetch(`/api/borrowcount?username=${encodeURIComponent(username)}`, {
-                    // method: "GET",
-                    // headers: { "Content-Type": "application/json" },
-                    // body: JSON.stringify({ username })
                 });
 
                 if (response.ok) {
@@ -76,11 +72,12 @@
                 const username = localStorage.getItem("username");
 
 
-                booksContainer.innerHTML = ""; // clear container
+                booksContainer.innerHTML = "";
 
                 const booksList = books.filter(book =>
                     book.status === "AVAILABLE" ||
-                    (book.reserved && book.reserved.username === username)                    // !borrowedBooks.some(b => b.title === book.title) &&
+                    (book.reserved && book.reserved.username === username)                    
+                    // !borrowedBooks.some(b => b.title === book.title) &&
                     // !heldBooks.some(b => b.title === book.title)
                 );
 

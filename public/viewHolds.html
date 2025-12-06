@@ -33,9 +33,6 @@
             const username = localStorage.getItem("username");
             if (!username) return;
 
-            // const response = await fetch("/api/catalogue");
-            // const books1 = await response.json();
-
             const currentBorrowerResponse = await fetch(`/api/borrowerholds?username=${encodeURIComponent(username)}`);
             const books = await currentBorrowerResponse.json();
 

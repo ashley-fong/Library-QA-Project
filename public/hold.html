@@ -38,9 +38,6 @@
                 const username = localStorage.getItem("username");
 
                 const response = await fetch(`/api/holdcount?username=${encodeURIComponent(username)}`, {
-                    // method: "GET",
-                    // headers: { "Content-Type": "application/json" },
-                    // body: JSON.stringify({ username })
                 });
 
                 if (response.ok) {
@@ -75,7 +72,6 @@
             const borrowedBooks = borrowerData.booksBorrowed || [];
             const heldBooks = borrowerData.bookHolds || [];
 
-            // show unavailable and not borrowed and not held
             const holdableBooks = books.filter(book =>
                 book.status !== "AVAILABLE" &&
                 !borrowedBooks.some(b => b.title === book.title) &&

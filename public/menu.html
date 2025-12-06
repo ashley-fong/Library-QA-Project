@@ -29,14 +29,10 @@
         const holdButton = document.getElementById('holdButton');
         const logoutButton = document.getElementById('logoutButton');
 
-        // Load user info from server
         loadUser();
         loadNotifs();
 
         async function loadUser() {
-            // try {
-                // const response = await fetch('/api/start');
-                // if (response.ok) {
             const username = localStorage.getItem("username");
             welcomeMessage.textContent = `Welcome ${username}!`;
         }
